@@ -48,14 +48,17 @@
 
 ```mermaid
 flowchart LR
-  web[React app] -->|REST + SSE| api[Ledger API]
-  system[Business system] -->|REST| api
+  web[React app] -->|REST + SSE| ledger[ledger-service]
+  web -->|REST| recon[reconciliation-service]
+  system[Business system] -->|REST| ledger
   system -->|events| kafka[(Kafka)]
-  kafka --> api
+  kafka --> ledger
   kafka -.->|failed events| dlt[(Dead letter topic)]
-  dlt --> api
-  api -->|R2DBC| db[(PostgreSQL)]
-  api -->|EntryPosted| kafka
+  dlt --> ledger
+  ledger -->|R2DBC| ledgerdb[(ledger_db)]
+  ledger -->|EntryPosted, AccountCreated| kafka
+  kafka -->|ledger.entries.v1, ledger.accounts.v1| recon
+  recon -->|R2DBC| recondb[(reconciliation_db)]
 ```
 
 ## Run it
@@ -146,9 +149,9 @@ Health is at `/actuator/health`, and the metric `ledger.dead_letters.pending` te
 ```
 ledger-service/           accounts, entries, periods (Maven project)
 reconciliation-service/   source and bank reconciliation (Maven project)
-contracts/           examples of the published messages
-frontend/            React app
-docker-compose.yml   PostgreSQL and Kafka
+contracts/                examples of the published messages
+frontend/                 React app
+docker-compose.yml        PostgreSQL and Kafka
 ```
 
 Each service has a hexagonal layout: `domain` holds the rules and does not depend on Spring, `application` holds the use cases and their ports, `infrastructure` holds the controllers, messaging and R2DBC persistence. Flyway manages the schema. The front end uses TanStack Query and Tailwind CSS.
