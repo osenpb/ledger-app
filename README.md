@@ -60,25 +60,7 @@ Diagrams follow the [C4 model](https://c4model.com), levels 1 and 2. Levels 3 an
 
 Dashed arrows are calls or events. An arrow into the Kafka box means the service publishes; an arrow out of it means the service consumes. The three databases are separate schemas in one PostgreSQL container.
 
-The same flow, including the dead letter topic:
-
-```mermaid
-flowchart LR
-  web[React app] -->|REST + SSE| ledger[ledger-service]
-  web -->|REST| recon[reconciliation-service]
-  web -->|REST| report[reporting-service]
-  system[Business system] -->|REST| ledger
-  system -->|events| kafka[(Kafka)]
-  kafka --> ledger
-  kafka -.->|failed events| dlt[(Dead letter topic)]
-  dlt --> ledger
-  ledger -->|R2DBC| ledgerdb[(ledger_db)]
-  ledger -->|EntryPosted, AccountCreated| kafka
-  kafka -->|ledger.entries.v1, ledger.accounts.v1| recon
-  kafka -->|ledger.entries.v1, ledger.accounts.v1| report
-  recon -->|R2DBC| recondb[(reconciliation_db)]
-  report -->|R2DBC| reportdb[(reporting_db)]
-```
+A message that cannot be processed goes to a `.dlt` topic of its consumer. The ledger also stores its own dead letters in the database, so they can be listed and reprocessed through the API.
 
 ## Run it
 
