@@ -29,16 +29,19 @@ public class OutboxPublisher {
 
     private final OutboxAdapter outbox;
     private final KafkaTemplate<Object, Object> kafka;
-    private final String topic;
+    private final String entriesTopic;
+    private final String accountsTopic;
     private Disposable polling;
 
     public OutboxPublisher(
             OutboxAdapter outbox,
             KafkaTemplate<Object, Object> kafka,
-            @Value("${ledger.messaging.entries-topic}") String topic) {
+            @Value("${ledger.messaging.entries-topic}") String entriesTopic,
+            @Value("${ledger.messaging.accounts-topic}") String accountsTopic) {
         this.outbox = outbox;
         this.kafka = kafka;
-        this.topic = topic;
+        this.entriesTopic = entriesTopic;
+        this.accountsTopic = accountsTopic;
     }
 
     @EventListener(ApplicationReadyEvent.class)
@@ -69,6 +72,7 @@ public class OutboxPublisher {
 
     // send() puede bloquear mientras Kafka no responde: fuera de los hilos de la API.
     private Mono<Void> send(OutboxAdapter.Pending message) {
+        String topic = message.account() ? accountsTopic : entriesTopic;
         return Mono.defer(() -> Mono.fromFuture(kafka.send(topic, message.key(), message.payload())))
                 .subscribeOn(Schedulers.boundedElastic())
                 .then();

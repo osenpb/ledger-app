@@ -1,9 +1,7 @@
 package com.osen.ledger.application.port;
 
-import com.osen.ledger.domain.AccountMovement;
 import com.osen.ledger.domain.EntrySummary;
 import com.osen.ledger.domain.JournalEntry;
-import com.osen.ledger.domain.LedgerTotal;
 import com.osen.ledger.domain.NewEntry;
 import com.osen.ledger.domain.PostedLine;
 import com.osen.ledger.domain.StatementLine;
@@ -30,11 +28,7 @@ public interface JournalRepository {
 
     Flux<StatementLine> statement(UUID accountId, long after, int limit);
 
-    Flux<LedgerTotal> totals(String sourceSystem, Instant from, Instant to, String eventType);
-
     Flux<TrialBalanceRow> trialBalance(Instant asOf);
 
     Flux<EntrySummary> recent(Instant before, int limit);
-
-    Flux<AccountMovement> movements(UUID accountId, Instant from, Instant to);
 }

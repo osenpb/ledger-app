@@ -1,7 +1,6 @@
 package com.osen.ledger.infrastructure.persistence.repository;
 
 import com.osen.ledger.domain.EntrySummary;
-import com.osen.ledger.domain.LedgerTotal;
 import com.osen.ledger.infrastructure.persistence.entity.JournalEntryEntity;
 import java.time.Instant;
 import java.util.UUID;
@@ -33,26 +32,6 @@ public interface JournalEntryR2dbcRepository extends ReactiveCrudRepository<Jour
 
     @Query("SELECT id FROM journal_entry WHERE id = :id FOR UPDATE")
     Mono<UUID> lock(UUID id);
-
-    @Query(
-            """
-            SELECT COALESCE(o.metadata::jsonb ->> 'adjusts', o.external_id, e.metadata::jsonb ->> 'adjusts', e.external_id) AS external_id,
-                   a.currency,
-                   SUM(CASE WHEN e.reverses_entry_id IS NULL THEN l.amount ELSE -l.amount END) AS amount
-            FROM journal_entry e
-            LEFT JOIN journal_entry o ON o.id = e.reverses_entry_id
-            JOIN journal_line l ON l.entry_id = e.id AND l.side = 'DEBIT'
-            JOIN account a ON a.id = l.account_id
-            WHERE e.source_system = :sourceSystem
-              AND e.occurred_at >= :from AND e.occurred_at < :to
-              AND (CAST(:eventType AS VARCHAR) IS NULL
-                   OR COALESCE(o.metadata, e.metadata)::jsonb ->> 'factType' = :eventType
-                   OR COALESCE(o.metadata, e.metadata)::jsonb ->> 'eventType' = :eventType)
-            GROUP BY 1, a.currency
-            HAVING SUM(CASE WHEN e.reverses_entry_id IS NULL THEN l.amount ELSE -l.amount END) <> 0
-            ORDER BY 1
-            """)
-    Flux<LedgerTotal> totals(String sourceSystem, Instant from, Instant to, String eventType);
 
     @Query(
             """

@@ -1,0 +1,8 @@
+{
+  "eventType": "AccountCreated",
+  "schemaVersion": 1,
+  "code": "bank:main",
+  "name": "Bank",
+  "type": "ASSET",
+  "currency": "PEN"
+}

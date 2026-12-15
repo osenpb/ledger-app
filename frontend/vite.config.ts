@@ -3,9 +3,9 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
 // auth_kt (identidad) en 8080; el ledger en 8084. Más específico primero.
-// La conciliación sigue en el ledger; RECONCILIATION_URL la apunta a su propio servicio.
+// La conciliación es su propio servicio (8085); RECONCILIATION_URL permite apuntar a otro.
 const ledger = 'http://localhost:8084'
-const reconciliation = process.env.RECONCILIATION_URL ?? ledger
+const reconciliation = process.env.RECONCILIATION_URL ?? 'http://localhost:8085'
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],

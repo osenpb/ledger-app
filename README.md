@@ -63,22 +63,25 @@ flowchart LR
 Requires Java 21, Node 24 and Docker.
 
 ```bash
-docker compose up -d                  # PostgreSQL on port 5437
+docker compose up -d                  # PostgreSQL on port 5437, Kafka on 29092
 
 cd ledger-service
-./mvnw spring-boot:run                # API on http://localhost:8084
+LEDGER_MESSAGING_ENABLED=true ./mvnw spring-boot:run   # API on http://localhost:8084
+
+cd ../reconciliation-service          # in another terminal
+./mvnw spring-boot:run                # API on http://localhost:8085
 
 cd ../frontend                        # in another terminal
 npm ci
 npm run dev                           # web app on http://localhost:5173
 ```
 
-To consume and publish events through Kafka:
+Without `LEDGER_MESSAGING_ENABLED=true` the ledger works, but reconciliation receives no entries.
+
+If the PostgreSQL volume already existed, create the second database once:
 
 ```bash
-docker compose --profile messaging up -d
-cd ledger-service
-LEDGER_MESSAGING_ENABLED=true ./mvnw spring-boot:run
+docker compose exec postgres psql -U postgres -f /docker-entrypoint-initdb.d/01-reconciliation.sql
 ```
 
 The web app has an optional login (`VITE_AUTH_ENABLED=true`) that expects a separate identity service on port 8080. It is off by default.
@@ -86,7 +89,7 @@ The web app has an optional login (`VITE_AUTH_ENABLED=true`) that expects a sepa
 ## Tests
 
 ```bash
-cd ledger-service
+cd ledger-service        # or reconciliation-service
 ./mvnw verify            # unit and integration tests, format check and SpotBugs (needs Docker)
 ./mvnw spotless:apply    # formats the code
 ```
@@ -111,9 +114,11 @@ The ledger also has a dedicated consumer for a commissions engine (`commissions.
 
 ## Published events
 
-With messaging enabled, every new entry (reversals included) is published to `ledger.entries.v1` as `EntryPosted`; see the [example](contracts/entry-posted.json). Delivery is at least once, so consumers must ignore an `entryId` they have already seen. With messaging disabled, entries wait in the outbox and are sent when it is turned on.
+With messaging enabled, every new entry (reversals included) is published to `ledger.entries.v1` as `EntryPosted`; see the [example](contracts/entry-posted.json). New accounts go to `ledger.accounts.v1` as `AccountCreated` ([example](contracts/account-created.json)). Delivery is at least once, so consumers must ignore an `entryId` they have already seen. With messaging disabled, entries wait in the outbox and are sent when it is turned on.
 
 ## API
+
+The reconciliation and bank routes are served by `reconciliation-service` (port 8085), from its own copy of the ledger; `GET /api/reconciliations/status` tells how recent that copy is. The rest is served by the ledger (port 8084).
 
 | Method | Path | Notes |
 |---|---|---|
@@ -127,7 +132,7 @@ With messaging enabled, every new entry (reversals included) is published to `le
 | GET, PUT, DELETE | `/api/posting-rules` | posting rules |
 | GET, POST | `/api/reconciliations` | run history, new run against a source system |
 | PATCH | `/api/reconciliations/items/{id}` | resolve, ignore or reopen a difference |
-| POST | `/api/bank-reconciliations` | run against a CSV bank statement ([sample](ledger-service/samples/extracto-ejemplo.csv)) |
+| POST | `/api/bank-reconciliations` | run against a CSV bank statement ([sample](reconciliation-service/samples/extracto-ejemplo.csv)) |
 | GET, PUT, DELETE | `/api/bank-formats/{accountCode}` | CSV format of a bank account |
 | GET | `/api/trial-balance` | debits and credits by account at a date |
 | GET, POST | `/api/periods`, `/api/periods/close` | period close |
@@ -139,13 +144,14 @@ Health is at `/actuator/health`, and the metric `ledger.dead_letters.pending` te
 ## Under the hood
 
 ```
-ledger-service/      Spring Boot service (its own Maven project)
+ledger-service/           accounts, entries, periods (Maven project)
+reconciliation-service/   source and bank reconciliation (Maven project)
 contracts/           examples of the published messages
 frontend/            React app
 docker-compose.yml   PostgreSQL and Kafka
 ```
 
-The service has a hexagonal layout: `domain` holds the rules and does not depend on Spring, `application` holds the use cases and their ports, `infrastructure` holds the controllers, messaging and R2DBC persistence. Flyway manages the schema. The front end uses TanStack Query and Tailwind CSS.
+Each service has a hexagonal layout: `domain` holds the rules and does not depend on Spring, `application` holds the use cases and their ports, `infrastructure` holds the controllers, messaging and R2DBC persistence. Flyway manages the schema. The front end uses TanStack Query and Tailwind CSS.
 
 ## Not done yet
 

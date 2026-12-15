@@ -15,8 +15,6 @@ spring:
   webflux:
     problemdetails:
       enabled: true
-  codec:
-    max-in-memory-size: 5MB # extractos bancarios CSV
   kafka:
     bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:29092}
     consumer:
@@ -42,3 +40,4 @@ ledger:
     commissions-topic: commissions.events.v1
     events-topic: ledger.events.v1
     entries-topic: ledger.entries.v1
+    accounts-topic: ledger.accounts.v1

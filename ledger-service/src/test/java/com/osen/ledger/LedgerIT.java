@@ -206,37 +206,6 @@ class LedgerIT {
     }
 
     @Test
-    void reconciliationReportsWhatIsMissingUnexpectedAndDifferent() {
-        String source = "core-" + unique();
-        Account bank = account(AccountType.ASSET, true);
-        Account income = account(AccountType.REVENUE);
-        rule(source, "Pay", bank, income);
-        sendEvent(source, "a", "Pay", "10.00", 201);
-        sendEvent(source, "b", "Pay", "20.00", 201);
-        sendEvent(source, "c", "Pay", "30.00", 201);
-
-        // El core dice: a coincide, b por otro monto, d nunca llegó; c no la menciona.
-        reconcile(
-                        source,
-                        """
-                        {"externalId":"a","currency":"PEN","amount":"10.00"},
-                        {"externalId":"b","currency":"PEN","amount":"25.00"},
-                        {"externalId":"d","currency":"PEN","amount":"5.00"}""")
-                .jsonPath("$.consistent")
-                .isEqualTo(false)
-                .jsonPath("$.matched")
-                .isEqualTo(1)
-                .jsonPath("$.missingInLedger[0].externalId")
-                .isEqualTo("d")
-                .jsonPath("$.unexpectedInLedger[0].externalId")
-                .isEqualTo("c")
-                .jsonPath("$.amountMismatches[0].externalId")
-                .isEqualTo("b")
-                .jsonPath("$.amountMismatches[0].ledgerAmount")
-                .isEqualTo("20.00");
-    }
-
-    @Test
     void aNewEntryIsPushedOverSseAndTheFeedListsIt() throws Exception {
         Account cash = account(AccountType.ASSET);
         Account equity = account(AccountType.EQUITY);
@@ -263,91 +232,6 @@ class LedgerIT {
         get("/api/entries?limit=20")
                 .jsonPath("$[?(@.externalId == '" + request.externalId() + "')].amount")
                 .isEqualTo("12.00");
-    }
-
-    @Test
-    void aMismatchIsCorrectedWithAReversalPlusAnAdjustmentAndTheOperationMatchesAgain() {
-        String source = "core-" + unique();
-        Account bank = account(AccountType.ASSET, true);
-        Account income = account(AccountType.REVENUE);
-        rule(source, "Pay", bank, income);
-        String entryId = field(sendEvent(source, "op-1", "Pay", "40.00", 201), "id");
-        String op = """
-                {"externalId":"op-1","currency":"PEN","amount":"50.00"}""";
-
-        reconcile(source, op).jsonPath("$.amountMismatches[0].ledgerAmount").isEqualTo("40.00");
-
-        // Reversa sin indicar sistema ni id: hereda los del original y resta de la operación.
-        postJson(
-                        "/api/entries/" + entryId + "/reversals",
-                        """
-                        {"description":"error de monto","occurredAt":"2026-12-10T13:00:00Z"}""")
-                .expectStatus()
-                .isCreated()
-                .expectBody()
-                .jsonPath("$.sourceSystem")
-                .isEqualTo(source);
-        reconcile(source, op).jsonPath("$.missingInLedger[0].externalId").isEqualTo("op-1");
-
-        // El ajuste cuenta para la operación que corrige.
-        postJson(
-                        "/api/entries",
-                        """
-                        {"sourceSystem":"%s","externalId":"op-1-fix","description":"ajuste",
-                         "occurredAt":"2026-12-10T13:05:00Z","metadata":{"adjusts":"op-1"},
-                         "lines":[{"accountId":"%s","side":"DEBIT","amount":"50.00"},
-                                  {"accountId":"%s","side":"CREDIT","amount":"50.00"}]}
-                        """
-                                .formatted(source, bank.id(), income.id()))
-                .expectStatus()
-                .isCreated();
-        reconcile(source, op)
-                .jsonPath("$.consistent")
-                .isEqualTo(true)
-                .jsonPath("$.matched")
-                .isEqualTo(1);
-    }
-
-    @Test
-    void aReconciliationIsSavedZeroCoreItemsAreIgnoredAndDifferencesAreResolvedWithANote() {
-        String source = "core-" + unique();
-
-        byte[] body = reconcile(
-                        source,
-                        """
-                        {"externalId":"z","currency":"PEN","amount":"0.00"},
-                        {"externalId":"m","currency":"PEN","amount":"9.00"}""")
-                .jsonPath("$.missingInLedger.length()")
-                .isEqualTo(1)
-                .returnResult()
-                .getResponseBody();
-        String runId = field(body, "runId");
-
-        byte[] run = get("/api/reconciliations/" + runId)
-                .jsonPath("$.items[0].kind")
-                .isEqualTo("MISSING")
-                .jsonPath("$.items[0].status")
-                .isEqualTo("OPEN")
-                .returnResult()
-                .getResponseBody();
-        String itemId = json(run).required("items").get(0).required("id").asString();
-
-        resolve(itemId, """
-                {"status":"RESOLVED"}""")
-                .expectStatus()
-                .isEqualTo(422);
-        resolve(itemId, """
-                        {"status":"RESOLVED","note":"el origen lo reenvió"}""")
-                .expectStatus()
-                .isOk()
-                .expectBody()
-                .jsonPath("$.status")
-                .isEqualTo("RESOLVED")
-                .jsonPath("$.note")
-                .isEqualTo("el origen lo reenvió");
-        get("/api/reconciliations")
-                .jsonPath("$[?(@.id == '" + runId + "')].resolved")
-                .isEqualTo(1);
     }
 
     @Test
@@ -404,33 +288,6 @@ class LedgerIT {
                 .isEqualTo("12.50")
                 .jsonPath("$.totals[?(@.currency == 'PEN')].balanced")
                 .isEqualTo(true);
-    }
-
-    @Test
-    void reconciliationCanBeLimitedToOneEventType() {
-        String source = "core-" + unique();
-        Account bank = account(AccountType.ASSET, true);
-        Account income = account(AccountType.REVENUE);
-        rule(source, "Sale", bank, income);
-        rule(source, "Refund", bank, income);
-        sendEvent(source, "s-1", "Sale", "10.00", 201);
-        sendEvent(source, "r-1", "Refund", "4.00", 201);
-        String items = """
-                {"externalId":"s-1","currency":"PEN","amount":"10.00"}""";
-
-        postJson(
-                        "/api/reconciliations",
-                        """
-                        {"sourceSystem":"%s","eventType":"Sale","from":"2026-12-01T00:00:00Z",
-                         "to":"2026-12-31T00:00:00Z","items":[%s]}
-                        """
-                                .formatted(source, items))
-                .expectStatus()
-                .isOk()
-                .expectBody()
-                .jsonPath("$.consistent")
-                .isEqualTo(true);
-        reconcile(source, items).jsonPath("$.unexpectedInLedger[0].externalId").isEqualTo("r-1");
     }
 
     @Test
@@ -567,26 +424,6 @@ class LedgerIT {
                 .expectBody()
                 .returnResult()
                 .getResponseBody();
-    }
-
-    private WebTestClient.BodyContentSpec reconcile(String source, String items) {
-        return postJson(
-                        "/api/reconciliations",
-                        """
-                        {"sourceSystem":"%s","from":"2026-12-01T00:00:00Z","to":"2026-12-31T00:00:00Z","items":[%s]}
-                        """
-                                .formatted(source, items))
-                .expectStatus()
-                .isOk()
-                .expectBody();
-    }
-
-    private WebTestClient.ResponseSpec resolve(String itemId, String body) {
-        return client.patch()
-                .uri("/api/reconciliations/items/" + itemId)
-                .contentType(MediaType.APPLICATION_JSON)
-                .bodyValue(body)
-                .exchange();
     }
 
     private void close(String body, int expected) {

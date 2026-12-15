@@ -2,8 +2,8 @@ package com.osen.ledger.application;
 
 import com.osen.ledger.application.port.AccountRepository;
 import com.osen.ledger.application.port.EntryEvents;
-import com.osen.ledger.application.port.EntryOutbox;
 import com.osen.ledger.application.port.JournalRepository;
+import com.osen.ledger.application.port.Outbox;
 import com.osen.ledger.application.port.PeriodRepository;
 import com.osen.ledger.application.port.TransactionBoundary;
 import com.osen.ledger.domain.Account;
@@ -36,7 +36,7 @@ public class PostingService {
     private final TransactionBoundary transaction;
     private final EntryEvents events;
     private final PeriodRepository periods;
-    private final EntryOutbox outbox;
+    private final Outbox outbox;
 
     public PostingService(
             AccountRepository accounts,
@@ -44,7 +44,7 @@ public class PostingService {
             TransactionBoundary transaction,
             EntryEvents events,
             PeriodRepository periods,
-            EntryOutbox outbox) {
+            Outbox outbox) {
         this.accounts = accounts;
         this.journal = journal;
         this.transaction = transaction;

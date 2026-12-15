@@ -1,10 +1,8 @@
 package com.osen.ledger.infrastructure.persistence;
 
 import com.osen.ledger.application.port.JournalRepository;
-import com.osen.ledger.domain.AccountMovement;
 import com.osen.ledger.domain.EntrySummary;
 import com.osen.ledger.domain.JournalEntry;
-import com.osen.ledger.domain.LedgerTotal;
 import com.osen.ledger.domain.NewEntry;
 import com.osen.ledger.domain.PostedLine;
 import com.osen.ledger.domain.StatementLine;
@@ -84,11 +82,6 @@ public class JournalRepositoryAdapter implements JournalRepository {
     }
 
     @Override
-    public Flux<LedgerTotal> totals(String sourceSystem, Instant from, Instant to, String eventType) {
-        return entries.totals(sourceSystem, from, to, eventType);
-    }
-
-    @Override
     public Flux<TrialBalanceRow> trialBalance(Instant asOf) {
         return trial.trialBalance(asOf);
     }
@@ -96,11 +89,6 @@ public class JournalRepositoryAdapter implements JournalRepository {
     @Override
     public Flux<EntrySummary> recent(Instant before, int limit) {
         return entries.recent(before, limit);
-    }
-
-    @Override
-    public Flux<AccountMovement> movements(UUID accountId, Instant from, Instant to) {
-        return journalLines.movements(accountId, from, to);
     }
 
     private Mono<JournalEntry> withLines(JournalEntryEntity entry) {

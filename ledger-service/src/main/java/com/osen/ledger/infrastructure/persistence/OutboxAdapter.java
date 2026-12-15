@@ -1,8 +1,9 @@
 package com.osen.ledger.infrastructure.persistence;
 
-import com.osen.ledger.application.port.EntryOutbox;
+import com.osen.ledger.application.port.Outbox;
 import com.osen.ledger.domain.Account;
 import com.osen.ledger.domain.JournalEntry;
+import com.osen.ledger.infrastructure.messaging.AccountCreatedMessage;
 import com.osen.ledger.infrastructure.messaging.EntryPostedMessage;
 import java.util.Map;
 import java.util.Objects;
@@ -14,7 +15,7 @@ import reactor.core.publisher.Mono;
 import tools.jackson.databind.json.JsonMapper;
 
 @Component
-public class OutboxAdapter implements EntryOutbox {
+public class OutboxAdapter implements Outbox {
 
     private final DatabaseClient db;
     private final JsonMapper json;
@@ -24,7 +25,7 @@ public class OutboxAdapter implements EntryOutbox {
         this.json = json;
     }
 
-    public record Pending(long id, String key, String payload) {}
+    public record Pending(long id, boolean account, String key, String payload) {}
 
     @Override
     public Mono<Void> add(JournalEntry entry, Map<UUID, Account> accounts) {
@@ -39,11 +40,24 @@ public class OutboxAdapter implements EntryOutbox {
                         .then());
     }
 
+    @Override
+    public Mono<Void> add(Account account) {
+        return Mono.fromSupplier(() -> json.writeValueAsString(AccountCreatedMessage.from(account)))
+                .flatMap(payload -> db.sql(
+                                "INSERT INTO outbox (account_id, message_key, payload) VALUES (:account, :key, :payload)")
+                        .bind("account", account.id())
+                        .bind("key", account.id().toString())
+                        .bind("payload", payload)
+                        .then());
+    }
+
     public Flux<Pending> pending(int limit) {
-        return db.sql("SELECT id, message_key, payload FROM outbox WHERE published_at IS NULL ORDER BY id LIMIT :limit")
+        return db.sql("SELECT id, account_id IS NOT NULL AS is_account, message_key, payload FROM outbox "
+                        + "WHERE published_at IS NULL ORDER BY id LIMIT :limit")
                 .bind("limit", limit)
                 .map(row -> new Pending(
                         row.get("id", Long.class),
+                        row.get("is_account", Boolean.class),
                         row.get("message_key", String.class),
                         row.get("payload", String.class)))
                 .all();

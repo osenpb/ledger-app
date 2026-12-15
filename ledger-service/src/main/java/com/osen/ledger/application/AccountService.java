@@ -2,6 +2,8 @@ package com.osen.ledger.application;
 
 import com.osen.ledger.application.port.AccountRepository;
 import com.osen.ledger.application.port.JournalRepository;
+import com.osen.ledger.application.port.Outbox;
+import com.osen.ledger.application.port.TransactionBoundary;
 import com.osen.ledger.domain.Account;
 import com.osen.ledger.domain.BalanceMismatch;
 import com.osen.ledger.domain.ConflictException;
@@ -19,22 +21,34 @@ public class AccountService {
     private final AccountRepository accounts;
     private final JournalRepository journal;
 
-    public AccountService(AccountRepository accounts, JournalRepository journal) {
+    private final Outbox outbox;
+    private final TransactionBoundary transaction;
+
+    public AccountService(
+            AccountRepository accounts, JournalRepository journal, Outbox outbox, TransactionBoundary transaction) {
         this.accounts = accounts;
         this.journal = journal;
+        this.outbox = outbox;
+        this.transaction = transaction;
     }
 
     public Mono<Account> create(NewAccount account) {
-        return accounts.insertIfAbsent(account)
+        return insert(account)
                 .switchIfEmpty(
                         Mono.error(() -> new ConflictException("account code " + account.code() + " already exists")));
     }
 
     public Mono<Account> ensure(NewAccount account) {
-        return accounts.insertIfAbsent(account)
+        return insert(account)
                 .switchIfEmpty(Mono.defer(() -> accounts.findByCode(account.code())))
                 .switchIfEmpty(
                         Mono.error(() -> new IllegalStateException("account " + account.code() + " disappeared")));
+    }
+
+    // Vacío si el código ya existe.
+    private Mono<Account> insert(NewAccount account) {
+        return transaction.run(() -> accounts.insertIfAbsent(account)
+                .flatMap(saved -> outbox.add(saved).thenReturn(saved)));
     }
 
     public Flux<Account> list() {

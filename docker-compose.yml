@@ -11,15 +11,14 @@ services:
       - "5437:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres"]
       interval: 3s
       retries: 20
 
-  # Solo para el consumo de eventos: docker compose --profile messaging up -d
   kafka:
     image: apache/kafka:4.2.0
-    profiles: [messaging]
     environment:
       KAFKA_NODE_ID: 1
       KAFKA_PROCESS_ROLES: broker,controller
