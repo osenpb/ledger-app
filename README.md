@@ -62,9 +62,11 @@ Requires Java 21, Node 24 and Docker.
 
 ```bash
 docker compose up -d                  # PostgreSQL on port 5437
+
+cd ledger-service
 ./mvnw spring-boot:run                # API on http://localhost:8084
 
-cd frontend
+cd ../frontend                        # in another terminal
 npm ci
 npm run dev                           # web app on http://localhost:5173
 ```
@@ -73,6 +75,7 @@ To consume events from Kafka:
 
 ```bash
 docker compose --profile messaging up -d
+cd ledger-service
 LEDGER_MESSAGING_ENABLED=true ./mvnw spring-boot:run
 ```
 
@@ -81,6 +84,7 @@ The web app has an optional login (`VITE_AUTH_ENABLED=true`) that expects a sepa
 ## Tests
 
 ```bash
+cd ledger-service
 ./mvnw verify            # unit and integration tests, format check and SpotBugs (needs Docker)
 ./mvnw spotless:apply    # formats the code
 ```
@@ -117,7 +121,7 @@ The ledger also has a dedicated consumer for a commissions engine (`commissions.
 | GET, PUT, DELETE | `/api/posting-rules` | posting rules |
 | GET, POST | `/api/reconciliations` | run history, new run against a source system |
 | PATCH | `/api/reconciliations/items/{id}` | resolve, ignore or reopen a difference |
-| POST | `/api/bank-reconciliations` | run against a CSV bank statement ([sample](samples/extracto-ejemplo.csv)) |
+| POST | `/api/bank-reconciliations` | run against a CSV bank statement ([sample](ledger-service/samples/extracto-ejemplo.csv)) |
 | GET, PUT, DELETE | `/api/bank-formats/{accountCode}` | CSV format of a bank account |
 | GET | `/api/trial-balance` | debits and credits by account at a date |
 | GET, POST | `/api/periods`, `/api/periods/close` | period close |
@@ -128,7 +132,13 @@ Health is at `/actuator/health`, and the metric `ledger.dead_letters.pending` te
 
 ## Under the hood
 
-Hexagonal layout: `domain` holds the rules and does not depend on Spring, `application` holds the use cases and their ports, `infrastructure` holds the controllers, messaging and R2DBC persistence. Flyway manages the schema. The front end uses TanStack Query and Tailwind CSS.
+```
+ledger-service/      Spring Boot service (its own Maven project)
+frontend/            React app
+docker-compose.yml   PostgreSQL and Kafka
+```
+
+The service has a hexagonal layout: `domain` holds the rules and does not depend on Spring, `application` holds the use cases and their ports, `infrastructure` holds the controllers, messaging and R2DBC persistence. Flyway manages the schema. The front end uses TanStack Query and Tailwind CSS.
 
 ## Not done yet
 
