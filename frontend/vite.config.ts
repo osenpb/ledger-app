@@ -6,6 +6,8 @@ import { defineConfig } from 'vite'
 // La conciliación es su propio servicio (8085); RECONCILIATION_URL permite apuntar a otro.
 const ledger = 'http://localhost:8084'
 const reconciliation = process.env.RECONCILIATION_URL ?? 'http://localhost:8085'
+// Los reportes también: reporting-service (8086); REPORTING_URL permite apuntar a otro.
+const reporting = process.env.REPORTING_URL ?? 'http://localhost:8086'
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
@@ -15,6 +17,7 @@ export default defineConfig({
       '/api/admin': 'http://localhost:8080',
       '/api/reconciliations': reconciliation,
       '/api/bank-': reconciliation,
+      '/api/reports': reporting,
       '/api': ledger,
     },
   },

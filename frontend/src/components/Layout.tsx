@@ -16,6 +16,7 @@ const NAV: NavItem[] = [
   { label: 'Conciliación', to: '/reconcile', permission: 'ledger:reconcile', icon: 'M7 7h13l-3-3M17 17H4l3 3' },
   { label: 'Mensajes fallidos', to: '/dead-letters', permission: 'ledger:reconcile', icon: 'M12 9v4m0 4h.01M10.3 3.9L2.4 18a2 2 0 001.7 3h15.8a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0Z' },
   { label: 'Balance', to: '/trial-balance', icon: 'M12 3v18M5 7h14M7 7l-3 7a3 3 0 006 0L7 7ZM17 7l-3 7a3 3 0 006 0l-3-7Z' },
+  { label: 'Reportes', to: '/reports', icon: 'M4 20V10M10 20V4M16 20v-7M22 20H2' },
   { label: 'Reglas', to: '/rules', permission: 'ledger:rules', icon: 'M5 4h14l-5 7v7l-4 2v-9L5 4Z' },
   { label: 'Integridad', to: '/integrity', icon: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3ZM9 12l2 2 4-4' },
 ]
