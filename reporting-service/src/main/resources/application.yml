@@ -1,0 +1,37 @@
+server:
+  port: 8086
+
+spring:
+  application:
+    name: reporting-service
+  r2dbc:
+    url: r2dbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5437}/reporting_db
+    username: ${DB_USER:reporting}
+    password: ${DB_PASSWORD:reporting}
+  flyway:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5437}/reporting_db
+    user: ${DB_USER:reporting}
+    password: ${DB_PASSWORD:reporting}
+  webflux:
+    problemdetails:
+      enabled: true
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:29092}
+    consumer:
+      group-id: reporting
+      auto-offset-reset: earliest
+    producer:
+      acks: all
+    listener:
+      ack-mode: record
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+reporting:
+  topics:
+    entries: ledger.entries.v1
+    accounts: ledger.accounts.v1
