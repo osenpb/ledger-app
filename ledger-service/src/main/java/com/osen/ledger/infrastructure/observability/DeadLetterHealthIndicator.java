@@ -1,7 +1,6 @@
 package com.osen.ledger.infrastructure.observability;
 
 import com.osen.ledger.application.service.DeadLetterService;
-import jakarta.validation.constraints.NotNull;
 import org.jspecify.annotations.NullMarked;
 import org.springframework.boot.health.contributor.Health;
 import org.springframework.boot.health.contributor.ReactiveHealthIndicator;
@@ -21,7 +20,8 @@ public class DeadLetterHealthIndicator implements ReactiveHealthIndicator {
         this.letters = letters;
     }
 
-    @Override @NullMarked
+    @Override
+    @NullMarked
     public Mono<Health> health() {
         return letters.pendingCount()
                 .map(pending -> Health.up().withDetail("pending", pending).build())
