@@ -48,11 +48,17 @@
 
 ## Architecture
 
-C4 model, level 1 (system context) and level 2 (containers). The editable sources are the SVG files in `docs/architecture/`.
+Diagrams follow the [C4 model](https://c4model.com), levels 1 and 2. Levels 3 and 4 (components and code) are left out on purpose: they would only repeat the package structure of each service. The editable sources are the SVG files in `docs/architecture/`.
 
-![C4 level 1: system context](docs/architecture/c4-context.png)
+### Level 1 - System context
 
-![C4 level 2: containers](docs/architecture/c4-containers.png)
+![C4 level 1: an accountant uses the ledger platform, which receives commission events](docs/architecture/c4-context.png)
+
+### Level 2 - Containers
+
+![C4 level 2: containers of the ledger platform, with services, Kafka topics and databases](docs/architecture/c4-containers.png)
+
+Dashed arrows are calls or events. An arrow into the Kafka box means the service publishes; an arrow out of it means the service consumes. The three databases are separate schemas in one PostgreSQL container.
 
 The same flow, including the dead letter topic:
 
