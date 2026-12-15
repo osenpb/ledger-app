@@ -1,6 +1,6 @@
 package com.osen.ledger.infrastructure.persistence.repository;
 
-import com.osen.ledger.domain.TrialBalanceRow;
+import com.osen.ledger.domain.period.TrialBalanceRow;
 import com.osen.ledger.infrastructure.persistence.entity.AccountEntity;
 import java.time.Instant;
 import java.util.UUID;

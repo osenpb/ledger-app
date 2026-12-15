@@ -1,6 +1,6 @@
 package com.osen.reconciliation.infrastructure.web.reconciliation;
 
-import com.osen.reconciliation.application.CoreItem;
+import com.osen.reconciliation.application.model.CoreItem;
 
 public record CoreItemResponse(String externalId, String currency, String amount) {
 

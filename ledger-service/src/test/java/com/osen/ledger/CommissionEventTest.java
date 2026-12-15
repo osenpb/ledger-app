@@ -3,9 +3,9 @@ package com.osen.ledger;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import com.osen.ledger.application.CommissionFact;
-import com.osen.ledger.application.CommissionFactType;
-import com.osen.ledger.application.Movement;
+import com.osen.ledger.application.model.CommissionFact;
+import com.osen.ledger.application.model.CommissionFactType;
+import com.osen.ledger.application.model.Movement;
 import com.osen.ledger.infrastructure.messaging.CommissionEventParser;
 import java.math.BigDecimal;
 import java.util.UUID;

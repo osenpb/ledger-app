@@ -1,10 +1,10 @@
 package com.osen.ledger.infrastructure.web;
 
-import com.osen.ledger.domain.ConflictException;
-import com.osen.ledger.domain.InsufficientFundsException;
-import com.osen.ledger.domain.InvalidEntryException;
-import com.osen.ledger.domain.LedgerException;
-import com.osen.ledger.domain.NotFoundException;
+import com.osen.ledger.domain.exception.ConflictException;
+import com.osen.ledger.domain.exception.InsufficientFundsException;
+import com.osen.ledger.domain.exception.InvalidEntryException;
+import com.osen.ledger.domain.exception.LedgerException;
+import com.osen.ledger.domain.exception.NotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;

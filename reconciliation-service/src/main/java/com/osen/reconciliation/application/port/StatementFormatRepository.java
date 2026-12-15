@@ -1,6 +1,6 @@
 package com.osen.reconciliation.application.port;
 
-import com.osen.reconciliation.domain.StatementFormat;
+import com.osen.reconciliation.domain.bank.StatementFormat;
 import reactor.core.publisher.Mono;
 
 public interface StatementFormatRepository {

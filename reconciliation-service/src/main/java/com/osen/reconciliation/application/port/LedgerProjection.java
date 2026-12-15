@@ -1,9 +1,9 @@
 package com.osen.reconciliation.application.port;
 
-import com.osen.reconciliation.domain.Account;
-import com.osen.reconciliation.domain.AccountMovement;
-import com.osen.reconciliation.domain.LedgerEntry;
-import com.osen.reconciliation.domain.LedgerTotal;
+import com.osen.reconciliation.domain.ledger.Account;
+import com.osen.reconciliation.domain.ledger.AccountMovement;
+import com.osen.reconciliation.domain.ledger.LedgerEntry;
+import com.osen.reconciliation.domain.ledger.LedgerTotal;
 import java.time.Instant;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;

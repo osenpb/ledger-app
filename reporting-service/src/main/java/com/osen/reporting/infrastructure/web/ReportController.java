@@ -1,6 +1,6 @@
 package com.osen.reporting.infrastructure.web;
 
-import com.osen.reporting.application.ReportService;
+import com.osen.reporting.application.service.ReportService;
 import java.time.Instant;
 import java.util.Map;
 import org.springframework.web.bind.annotation.GetMapping;

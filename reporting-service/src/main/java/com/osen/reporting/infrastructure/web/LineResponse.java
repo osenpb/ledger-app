@@ -1,7 +1,7 @@
 package com.osen.reporting.infrastructure.web;
 
 import com.osen.reporting.domain.Currencies;
-import com.osen.reporting.domain.StatementLine;
+import com.osen.reporting.domain.statement.StatementLine;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;

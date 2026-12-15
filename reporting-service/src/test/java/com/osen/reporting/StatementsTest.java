@@ -4,12 +4,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import com.osen.reporting.domain.Account;
-import com.osen.reporting.domain.AccountBalance;
-import com.osen.reporting.domain.AccountType;
-import com.osen.reporting.domain.BalanceSheet;
-import com.osen.reporting.domain.IncomeStatement;
-import com.osen.reporting.domain.Statements;
+import com.osen.reporting.domain.account.Account;
+import com.osen.reporting.domain.account.AccountBalance;
+import com.osen.reporting.domain.account.AccountType;
+import com.osen.reporting.domain.statement.BalanceSheet;
+import com.osen.reporting.domain.statement.IncomeStatement;
+import com.osen.reporting.domain.statement.Statements;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;

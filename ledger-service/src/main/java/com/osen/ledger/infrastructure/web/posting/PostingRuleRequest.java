@@ -1,6 +1,6 @@
 package com.osen.ledger.infrastructure.web.posting;
 
-import com.osen.ledger.domain.PostingRule;
+import com.osen.ledger.domain.posting.PostingRule;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 

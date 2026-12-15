@@ -1,6 +1,6 @@
 package com.osen.reconciliation.infrastructure.web.reconciliation;
 
-import com.osen.reconciliation.domain.BankLine;
+import com.osen.reconciliation.domain.bank.BankLine;
 import java.time.LocalDate;
 
 public record BankLineResponse(LocalDate date, String reference, String amount) {

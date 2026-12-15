@@ -1,6 +1,6 @@
 package com.osen.ledger.infrastructure.web.period;
 
-import com.osen.ledger.application.PeriodService;
+import com.osen.ledger.application.service.PeriodService;
 import jakarta.validation.Valid;
 import java.time.Instant;
 import org.springframework.http.HttpStatus;

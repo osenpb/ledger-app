@@ -1,7 +1,7 @@
 package com.osen.ledger.infrastructure.messaging;
 
-import com.osen.ledger.application.DeadLetterService;
-import com.osen.ledger.domain.NewDeadLetter;
+import com.osen.ledger.application.service.DeadLetterService;
+import com.osen.ledger.domain.deadletter.NewDeadLetter;
 import java.nio.charset.StandardCharsets;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;

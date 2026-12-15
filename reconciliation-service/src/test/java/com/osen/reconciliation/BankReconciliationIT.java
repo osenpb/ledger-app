@@ -1,9 +1,9 @@
 package com.osen.reconciliation;
 
 import com.osen.reconciliation.application.port.LedgerProjection;
-import com.osen.reconciliation.domain.Account;
-import com.osen.reconciliation.domain.AccountType;
-import com.osen.reconciliation.domain.LedgerEntry;
+import com.osen.reconciliation.domain.ledger.Account;
+import com.osen.reconciliation.domain.ledger.AccountType;
+import com.osen.reconciliation.domain.ledger.LedgerEntry;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;

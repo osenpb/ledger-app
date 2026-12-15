@@ -1,8 +1,8 @@
 package com.osen.ledger.infrastructure.persistence.entity;
 
-import com.osen.ledger.domain.Line;
-import com.osen.ledger.domain.PostedLine;
-import com.osen.ledger.domain.Side;
+import com.osen.ledger.domain.journal.Line;
+import com.osen.ledger.domain.journal.PostedLine;
+import com.osen.ledger.domain.journal.Side;
 import java.math.BigDecimal;
 import java.util.UUID;
 import org.springframework.data.annotation.Id;

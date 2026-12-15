@@ -1,7 +1,7 @@
 package com.osen.ledger.infrastructure.web.account;
 
-import com.osen.ledger.domain.Side;
-import com.osen.ledger.domain.StatementLine;
+import com.osen.ledger.domain.journal.Side;
+import com.osen.ledger.domain.period.StatementLine;
 import java.time.Instant;
 import java.util.UUID;
 

@@ -1,6 +1,6 @@
 package com.osen.ledger.infrastructure.persistence.entity;
 
-import com.osen.ledger.domain.ClosedPeriod;
+import com.osen.ledger.domain.period.ClosedPeriod;
 import java.time.Instant;
 import java.util.UUID;
 import org.springframework.data.annotation.Id;

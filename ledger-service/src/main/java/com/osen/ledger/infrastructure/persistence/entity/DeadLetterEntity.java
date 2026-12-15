@@ -1,7 +1,7 @@
 package com.osen.ledger.infrastructure.persistence.entity;
 
-import com.osen.ledger.domain.DeadLetter;
-import com.osen.ledger.domain.DeadLetterStatus;
+import com.osen.ledger.domain.deadletter.DeadLetter;
+import com.osen.ledger.domain.deadletter.DeadLetterStatus;
 import java.time.Instant;
 import java.util.UUID;
 import org.springframework.data.annotation.Id;

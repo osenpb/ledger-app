@@ -1,7 +1,7 @@
 package com.osen.reconciliation.infrastructure.web.reconciliation;
 
-import com.osen.reconciliation.application.Reconciliation;
-import com.osen.reconciliation.application.SavedReconciliation;
+import com.osen.reconciliation.application.model.Reconciliation;
+import com.osen.reconciliation.application.model.SavedReconciliation;
 import java.util.List;
 import java.util.UUID;
 

@@ -1,6 +1,6 @@
 package com.osen.ledger.infrastructure.web.posting;
 
-import com.osen.ledger.domain.PostingRule;
+import com.osen.ledger.domain.posting.PostingRule;
 
 public record PostingRuleResponse(String sourceSystem, String eventType, String debitAccount, String creditAccount) {
 

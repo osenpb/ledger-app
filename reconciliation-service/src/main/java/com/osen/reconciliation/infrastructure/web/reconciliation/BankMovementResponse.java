@@ -1,6 +1,6 @@
 package com.osen.reconciliation.infrastructure.web.reconciliation;
 
-import com.osen.reconciliation.domain.AccountMovement;
+import com.osen.reconciliation.domain.ledger.AccountMovement;
 import java.time.Instant;
 import java.util.UUID;
 

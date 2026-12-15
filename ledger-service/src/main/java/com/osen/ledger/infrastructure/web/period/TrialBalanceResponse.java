@@ -1,6 +1,6 @@
 package com.osen.ledger.infrastructure.web.period;
 
-import com.osen.ledger.application.TrialBalance;
+import com.osen.ledger.application.model.TrialBalance;
 import java.time.Instant;
 import java.util.List;
 

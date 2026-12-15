@@ -1,6 +1,6 @@
 package com.osen.ledger.infrastructure.messaging;
 
-import com.osen.ledger.domain.LedgerException;
+import com.osen.ledger.domain.exception.LedgerException;
 import java.time.format.DateTimeParseException;
 import java.util.stream.Stream;
 import org.apache.kafka.common.TopicPartition;

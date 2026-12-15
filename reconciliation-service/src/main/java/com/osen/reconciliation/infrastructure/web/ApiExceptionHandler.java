@@ -1,9 +1,9 @@
 package com.osen.reconciliation.infrastructure.web;
 
-import com.osen.reconciliation.domain.ConflictException;
-import com.osen.reconciliation.domain.InvalidEntryException;
-import com.osen.reconciliation.domain.LedgerException;
-import com.osen.reconciliation.domain.NotFoundException;
+import com.osen.reconciliation.domain.exception.ConflictException;
+import com.osen.reconciliation.domain.exception.InvalidEntryException;
+import com.osen.reconciliation.domain.exception.LedgerException;
+import com.osen.reconciliation.domain.exception.NotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;

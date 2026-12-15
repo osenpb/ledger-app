@@ -1,7 +1,7 @@
 package com.osen.reconciliation.infrastructure.web.reconciliation;
 
-import com.osen.reconciliation.domain.InvalidEntryException;
-import com.osen.reconciliation.domain.StatementFormat;
+import com.osen.reconciliation.domain.bank.StatementFormat;
+import com.osen.reconciliation.domain.exception.InvalidEntryException;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PositiveOrZero;

@@ -1,6 +1,6 @@
 package com.osen.ledger.infrastructure.persistence.repository;
 
-import com.osen.ledger.domain.StatementLine;
+import com.osen.ledger.domain.period.StatementLine;
 import com.osen.ledger.infrastructure.persistence.entity.JournalLineEntity;
 import java.util.UUID;
 import org.springframework.data.r2dbc.repository.Query;

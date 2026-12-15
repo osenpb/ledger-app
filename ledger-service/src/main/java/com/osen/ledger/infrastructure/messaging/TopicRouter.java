@@ -1,7 +1,7 @@
 package com.osen.ledger.infrastructure.messaging;
 
 import com.osen.ledger.application.port.DeadLetterReprocessor;
-import com.osen.ledger.domain.InvalidEntryException;
+import com.osen.ledger.domain.exception.InvalidEntryException;
 import java.util.List;
 import org.springframework.stereotype.Component;
 import reactor.core.publisher.Mono;

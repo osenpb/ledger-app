@@ -1,6 +1,6 @@
 package com.osen.ledger.infrastructure.observability;
 
-import com.osen.ledger.application.DeadLetterService;
+import com.osen.ledger.application.service.DeadLetterService;
 import io.micrometer.core.instrument.Gauge;
 import io.micrometer.core.instrument.MeterRegistry;
 import jakarta.annotation.PostConstruct;

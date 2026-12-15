@@ -1,12 +1,12 @@
 package com.osen.ledger.infrastructure.persistence;
 
 import com.osen.ledger.application.port.JournalRepository;
-import com.osen.ledger.domain.EntrySummary;
-import com.osen.ledger.domain.JournalEntry;
-import com.osen.ledger.domain.NewEntry;
-import com.osen.ledger.domain.PostedLine;
-import com.osen.ledger.domain.StatementLine;
-import com.osen.ledger.domain.TrialBalanceRow;
+import com.osen.ledger.domain.journal.EntrySummary;
+import com.osen.ledger.domain.journal.JournalEntry;
+import com.osen.ledger.domain.journal.NewEntry;
+import com.osen.ledger.domain.journal.PostedLine;
+import com.osen.ledger.domain.period.StatementLine;
+import com.osen.ledger.domain.period.TrialBalanceRow;
 import com.osen.ledger.infrastructure.persistence.entity.JournalEntryEntity;
 import com.osen.ledger.infrastructure.persistence.entity.JournalLineEntity;
 import com.osen.ledger.infrastructure.persistence.entity.Metadata;

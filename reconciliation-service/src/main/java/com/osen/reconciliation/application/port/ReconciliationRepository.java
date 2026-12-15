@@ -1,10 +1,10 @@
 package com.osen.reconciliation.application.port;
 
-import com.osen.reconciliation.domain.NewReconciliationItem;
-import com.osen.reconciliation.domain.ReconciliationItem;
-import com.osen.reconciliation.domain.ReconciliationRun;
-import com.osen.reconciliation.domain.RunKind;
-import com.osen.reconciliation.domain.RunSummary;
+import com.osen.reconciliation.domain.reconciliation.NewReconciliationItem;
+import com.osen.reconciliation.domain.reconciliation.ReconciliationItem;
+import com.osen.reconciliation.domain.reconciliation.ReconciliationRun;
+import com.osen.reconciliation.domain.reconciliation.RunKind;
+import com.osen.reconciliation.domain.reconciliation.RunSummary;
 import java.time.Instant;
 import java.util.List;
 import java.util.UUID;

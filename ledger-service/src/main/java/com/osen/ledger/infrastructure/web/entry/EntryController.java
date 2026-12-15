@@ -1,7 +1,7 @@
 package com.osen.ledger.infrastructure.web.entry;
 
-import com.osen.ledger.application.PostingResult;
-import com.osen.ledger.application.PostingService;
+import com.osen.ledger.application.model.PostingResult;
+import com.osen.ledger.application.service.PostingService;
 import jakarta.validation.Valid;
 import java.time.Duration;
 import java.time.Instant;

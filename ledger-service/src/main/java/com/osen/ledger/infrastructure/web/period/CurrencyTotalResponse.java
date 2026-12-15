@@ -1,6 +1,6 @@
 package com.osen.ledger.infrastructure.web.period;
 
-import com.osen.ledger.application.CurrencyTotal;
+import com.osen.ledger.application.model.CurrencyTotal;
 import com.osen.ledger.domain.Currencies;
 
 public record CurrencyTotalResponse(String currency, String debit, String credit, boolean balanced) {

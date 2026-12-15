@@ -1,7 +1,7 @@
 package com.osen.ledger.infrastructure.persistence;
 
 import com.osen.ledger.application.port.PostingRuleRepository;
-import com.osen.ledger.domain.PostingRule;
+import com.osen.ledger.domain.posting.PostingRule;
 import com.osen.ledger.infrastructure.persistence.entity.PostingRuleEntity;
 import com.osen.ledger.infrastructure.persistence.repository.PostingRuleR2dbcRepository;
 import org.springframework.stereotype.Component;

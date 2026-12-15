@@ -1,6 +1,6 @@
 package com.osen.ledger.infrastructure.persistence.entity;
 
-import com.osen.ledger.domain.JournalEntry;
+import com.osen.ledger.domain.journal.JournalEntry;
 import java.time.Instant;
 import java.util.List;
 import java.util.UUID;

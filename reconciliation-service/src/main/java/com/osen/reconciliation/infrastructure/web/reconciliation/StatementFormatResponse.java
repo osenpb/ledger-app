@@ -1,6 +1,6 @@
 package com.osen.reconciliation.infrastructure.web.reconciliation;
 
-import com.osen.reconciliation.domain.StatementFormat;
+import com.osen.reconciliation.domain.bank.StatementFormat;
 
 public record StatementFormatResponse(
         boolean saved,

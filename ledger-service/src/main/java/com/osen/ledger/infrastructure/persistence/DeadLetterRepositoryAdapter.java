@@ -1,9 +1,9 @@
 package com.osen.ledger.infrastructure.persistence;
 
 import com.osen.ledger.application.port.DeadLetterRepository;
-import com.osen.ledger.domain.DeadLetter;
-import com.osen.ledger.domain.DeadLetterStatus;
-import com.osen.ledger.domain.NewDeadLetter;
+import com.osen.ledger.domain.deadletter.DeadLetter;
+import com.osen.ledger.domain.deadletter.DeadLetterStatus;
+import com.osen.ledger.domain.deadletter.NewDeadLetter;
 import com.osen.ledger.infrastructure.persistence.entity.DeadLetterEntity;
 import com.osen.ledger.infrastructure.persistence.repository.DeadLetterR2dbcRepository;
 import java.util.UUID;

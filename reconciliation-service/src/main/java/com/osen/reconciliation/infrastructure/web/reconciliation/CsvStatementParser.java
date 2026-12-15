@@ -1,8 +1,8 @@
 package com.osen.reconciliation.infrastructure.web.reconciliation;
 
-import com.osen.reconciliation.domain.BankLine;
-import com.osen.reconciliation.domain.InvalidEntryException;
-import com.osen.reconciliation.domain.StatementFormat;
+import com.osen.reconciliation.domain.bank.BankLine;
+import com.osen.reconciliation.domain.bank.StatementFormat;
+import com.osen.reconciliation.domain.exception.InvalidEntryException;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;

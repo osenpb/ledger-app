@@ -1,11 +1,11 @@
 package com.osen.reconciliation.infrastructure.persistence;
 
 import com.osen.reconciliation.application.port.LedgerProjection;
-import com.osen.reconciliation.domain.Account;
-import com.osen.reconciliation.domain.AccountMovement;
-import com.osen.reconciliation.domain.AccountType;
-import com.osen.reconciliation.domain.LedgerEntry;
-import com.osen.reconciliation.domain.LedgerTotal;
+import com.osen.reconciliation.domain.ledger.Account;
+import com.osen.reconciliation.domain.ledger.AccountMovement;
+import com.osen.reconciliation.domain.ledger.AccountType;
+import com.osen.reconciliation.domain.ledger.LedgerEntry;
+import com.osen.reconciliation.domain.ledger.LedgerTotal;
 import io.r2dbc.postgresql.codec.Json;
 import java.math.BigDecimal;
 import java.time.Instant;

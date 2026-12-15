@@ -1,8 +1,8 @@
 package com.osen.ledger.application.port;
 
-import com.osen.ledger.domain.Account;
-import com.osen.ledger.domain.BalanceMismatch;
-import com.osen.ledger.domain.NewAccount;
+import com.osen.ledger.domain.account.Account;
+import com.osen.ledger.domain.account.NewAccount;
+import com.osen.ledger.domain.period.BalanceMismatch;
 import java.math.BigDecimal;
 import java.util.Collection;
 import java.util.UUID;

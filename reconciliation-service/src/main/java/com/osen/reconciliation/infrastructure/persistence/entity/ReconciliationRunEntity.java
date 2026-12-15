@@ -1,6 +1,6 @@
 package com.osen.reconciliation.infrastructure.persistence.entity;
 
-import com.osen.reconciliation.domain.RunKind;
+import com.osen.reconciliation.domain.reconciliation.RunKind;
 import java.time.Instant;
 import java.util.UUID;
 import org.springframework.data.annotation.Id;

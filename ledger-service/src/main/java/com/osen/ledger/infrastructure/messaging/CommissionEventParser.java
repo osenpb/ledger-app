@@ -1,8 +1,8 @@
 package com.osen.ledger.infrastructure.messaging;
 
-import com.osen.ledger.application.CommissionFact;
-import com.osen.ledger.application.CommissionFactType;
-import com.osen.ledger.domain.InvalidEntryException;
+import com.osen.ledger.application.model.CommissionFact;
+import com.osen.ledger.application.model.CommissionFactType;
+import com.osen.ledger.domain.exception.InvalidEntryException;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.Optional;

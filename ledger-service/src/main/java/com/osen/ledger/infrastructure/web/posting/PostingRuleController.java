@@ -1,6 +1,6 @@
 package com.osen.ledger.infrastructure.web.posting;
 
-import com.osen.ledger.application.PostingRuleService;
+import com.osen.ledger.application.service.PostingRuleService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;

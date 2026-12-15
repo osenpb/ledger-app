@@ -1,6 +1,6 @@
 package com.osen.ledger.infrastructure.persistence.entity;
 
-import com.osen.ledger.domain.PostingRule;
+import com.osen.ledger.domain.posting.PostingRule;
 import java.time.Instant;
 import java.util.UUID;
 import org.springframework.data.annotation.Id;

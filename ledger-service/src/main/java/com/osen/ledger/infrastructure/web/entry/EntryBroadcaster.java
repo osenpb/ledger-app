@@ -1,7 +1,7 @@
 package com.osen.ledger.infrastructure.web.entry;
 
 import com.osen.ledger.application.port.EntryEvents;
-import com.osen.ledger.domain.JournalEntry;
+import com.osen.ledger.domain.journal.JournalEntry;
 import org.springframework.stereotype.Component;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Sinks;

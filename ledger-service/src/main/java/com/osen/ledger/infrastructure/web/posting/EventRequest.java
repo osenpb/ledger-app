@@ -1,6 +1,6 @@
 package com.osen.ledger.infrastructure.web.posting;
 
-import com.osen.ledger.domain.BusinessEvent;
+import com.osen.ledger.domain.posting.BusinessEvent;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

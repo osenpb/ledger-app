@@ -1,7 +1,7 @@
 package com.osen.reconciliation.infrastructure.web.reconciliation;
 
-import com.osen.reconciliation.domain.RunKind;
-import com.osen.reconciliation.domain.RunSummary;
+import com.osen.reconciliation.domain.reconciliation.RunKind;
+import com.osen.reconciliation.domain.reconciliation.RunSummary;
 import java.time.Instant;
 import java.util.UUID;
 

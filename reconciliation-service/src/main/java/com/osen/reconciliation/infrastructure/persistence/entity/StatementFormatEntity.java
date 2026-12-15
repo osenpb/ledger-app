@@ -1,6 +1,6 @@
 package com.osen.reconciliation.infrastructure.persistence.entity;
 
-import com.osen.reconciliation.domain.StatementFormat;
+import com.osen.reconciliation.domain.bank.StatementFormat;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.relational.core.mapping.Table;
 

@@ -1,9 +1,9 @@
 package com.osen.ledger.infrastructure.persistence;
 
 import com.osen.ledger.application.port.AccountRepository;
-import com.osen.ledger.domain.Account;
-import com.osen.ledger.domain.BalanceMismatch;
-import com.osen.ledger.domain.NewAccount;
+import com.osen.ledger.domain.account.Account;
+import com.osen.ledger.domain.account.NewAccount;
+import com.osen.ledger.domain.period.BalanceMismatch;
 import com.osen.ledger.infrastructure.persistence.entity.AccountEntity;
 import com.osen.ledger.infrastructure.persistence.repository.AccountR2dbcRepository;
 import java.math.BigDecimal;

@@ -1,6 +1,6 @@
 package com.osen.ledger.infrastructure.web.entry;
 
-import com.osen.ledger.application.ReversalCommand;
+import com.osen.ledger.application.model.ReversalCommand;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;

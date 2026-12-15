@@ -1,7 +1,7 @@
 package com.osen.ledger.infrastructure.web.entry;
 
-import com.osen.ledger.domain.Line;
-import com.osen.ledger.domain.Side;
+import com.osen.ledger.domain.journal.Line;
+import com.osen.ledger.domain.journal.Side;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;

@@ -1,6 +1,6 @@
 package com.osen.reconciliation.infrastructure.web.reconciliation;
 
-import com.osen.reconciliation.domain.LedgerTotal;
+import com.osen.reconciliation.domain.ledger.LedgerTotal;
 
 public record LedgerTotalResponse(String externalId, String currency, String amount) {
 

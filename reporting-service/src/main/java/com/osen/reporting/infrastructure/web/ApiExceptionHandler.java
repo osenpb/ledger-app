@@ -1,6 +1,6 @@
 package com.osen.reporting.infrastructure.web;
 
-import com.osen.reporting.domain.InvalidRequestException;
+import com.osen.reporting.domain.exception.InvalidRequestException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;

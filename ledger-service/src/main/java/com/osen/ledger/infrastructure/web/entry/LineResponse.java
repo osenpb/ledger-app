@@ -1,7 +1,7 @@
 package com.osen.ledger.infrastructure.web.entry;
 
-import com.osen.ledger.domain.PostedLine;
-import com.osen.ledger.domain.Side;
+import com.osen.ledger.domain.journal.PostedLine;
+import com.osen.ledger.domain.journal.Side;
 import java.util.UUID;
 
 public record LineResponse(UUID accountId, Side side, String amount, String balanceAfter) {

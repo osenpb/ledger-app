@@ -1,6 +1,6 @@
 package com.osen.ledger.infrastructure.web.period;
 
-import com.osen.ledger.domain.ClosedPeriod;
+import com.osen.ledger.domain.period.ClosedPeriod;
 import java.time.Instant;
 import java.util.UUID;
 

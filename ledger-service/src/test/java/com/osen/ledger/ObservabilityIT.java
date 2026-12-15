@@ -1,7 +1,7 @@
 package com.osen.ledger;
 
-import com.osen.ledger.application.DeadLetterService;
-import com.osen.ledger.domain.NewDeadLetter;
+import com.osen.ledger.application.service.DeadLetterService;
+import com.osen.ledger.domain.deadletter.NewDeadLetter;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

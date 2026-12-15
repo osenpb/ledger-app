@@ -1,6 +1,6 @@
 package com.osen.ledger.infrastructure.web.entry;
 
-import com.osen.ledger.domain.EntrySummary;
+import com.osen.ledger.domain.journal.EntrySummary;
 import java.time.Instant;
 import java.util.UUID;
 

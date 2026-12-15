@@ -1,6 +1,6 @@
 package com.osen.ledger.application.port;
 
-import com.osen.ledger.domain.PostingRule;
+import com.osen.ledger.domain.posting.PostingRule;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 

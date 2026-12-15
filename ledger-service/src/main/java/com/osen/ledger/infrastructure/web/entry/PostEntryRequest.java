@@ -1,6 +1,6 @@
 package com.osen.ledger.infrastructure.web.entry;
 
-import com.osen.ledger.domain.NewEntry;
+import com.osen.ledger.domain.journal.NewEntry;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

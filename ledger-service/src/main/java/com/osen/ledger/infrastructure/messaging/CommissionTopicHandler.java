@@ -1,6 +1,6 @@
 package com.osen.ledger.infrastructure.messaging;
 
-import com.osen.ledger.application.CommissionBookkeeper;
+import com.osen.ledger.application.service.CommissionBookkeeper;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import reactor.core.publisher.Mono;

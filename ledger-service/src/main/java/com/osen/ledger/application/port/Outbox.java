@@ -1,7 +1,7 @@
 package com.osen.ledger.application.port;
 
-import com.osen.ledger.domain.Account;
-import com.osen.ledger.domain.JournalEntry;
+import com.osen.ledger.domain.account.Account;
+import com.osen.ledger.domain.journal.JournalEntry;
 import java.util.Map;
 import java.util.UUID;
 import reactor.core.publisher.Mono;

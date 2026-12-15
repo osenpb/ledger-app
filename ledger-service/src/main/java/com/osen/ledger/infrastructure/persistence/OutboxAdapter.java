@@ -1,8 +1,8 @@
 package com.osen.ledger.infrastructure.persistence;
 
 import com.osen.ledger.application.port.Outbox;
-import com.osen.ledger.domain.Account;
-import com.osen.ledger.domain.JournalEntry;
+import com.osen.ledger.domain.account.Account;
+import com.osen.ledger.domain.journal.JournalEntry;
 import com.osen.ledger.infrastructure.messaging.AccountCreatedMessage;
 import com.osen.ledger.infrastructure.messaging.EntryPostedMessage;
 import java.util.Map;

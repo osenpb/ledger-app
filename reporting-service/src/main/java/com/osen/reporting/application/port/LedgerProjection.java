@@ -1,8 +1,8 @@
 package com.osen.reporting.application.port;
 
-import com.osen.reporting.domain.Account;
-import com.osen.reporting.domain.AccountBalance;
-import com.osen.reporting.domain.PostedEntry;
+import com.osen.reporting.domain.account.Account;
+import com.osen.reporting.domain.account.AccountBalance;
+import com.osen.reporting.domain.entry.PostedEntry;
 import java.time.Instant;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;

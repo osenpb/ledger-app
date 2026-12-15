@@ -1,7 +1,7 @@
 package com.osen.reconciliation.infrastructure.persistence;
 
 import com.osen.reconciliation.application.port.StatementFormatRepository;
-import com.osen.reconciliation.domain.StatementFormat;
+import com.osen.reconciliation.domain.bank.StatementFormat;
 import com.osen.reconciliation.infrastructure.persistence.entity.StatementFormatEntity;
 import com.osen.reconciliation.infrastructure.persistence.repository.StatementFormatR2dbcRepository;
 import org.springframework.stereotype.Component;

@@ -1,11 +1,11 @@
 package com.osen.ledger.application.port;
 
-import com.osen.ledger.domain.EntrySummary;
-import com.osen.ledger.domain.JournalEntry;
-import com.osen.ledger.domain.NewEntry;
-import com.osen.ledger.domain.PostedLine;
-import com.osen.ledger.domain.StatementLine;
-import com.osen.ledger.domain.TrialBalanceRow;
+import com.osen.ledger.domain.journal.EntrySummary;
+import com.osen.ledger.domain.journal.JournalEntry;
+import com.osen.ledger.domain.journal.NewEntry;
+import com.osen.ledger.domain.journal.PostedLine;
+import com.osen.ledger.domain.period.StatementLine;
+import com.osen.ledger.domain.period.TrialBalanceRow;
 import java.time.Instant;
 import java.util.List;
 import java.util.UUID;

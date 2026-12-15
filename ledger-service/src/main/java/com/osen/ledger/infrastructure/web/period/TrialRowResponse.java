@@ -1,7 +1,7 @@
 package com.osen.ledger.infrastructure.web.period;
 
 import com.osen.ledger.domain.Currencies;
-import com.osen.ledger.domain.TrialBalanceRow;
+import com.osen.ledger.domain.period.TrialBalanceRow;
 import java.util.UUID;
 
 public record TrialRowResponse(

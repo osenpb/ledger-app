@@ -1,6 +1,6 @@
 package com.osen.ledger.infrastructure.web.account;
 
-import com.osen.ledger.application.AccountService;
+import com.osen.ledger.application.service.AccountService;
 import jakarta.validation.Valid;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;

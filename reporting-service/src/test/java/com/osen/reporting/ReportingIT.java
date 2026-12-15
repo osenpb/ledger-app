@@ -1,9 +1,9 @@
 package com.osen.reporting;
 
 import com.osen.reporting.application.port.LedgerProjection;
-import com.osen.reporting.domain.Account;
-import com.osen.reporting.domain.AccountType;
-import com.osen.reporting.domain.PostedEntry;
+import com.osen.reporting.domain.account.Account;
+import com.osen.reporting.domain.account.AccountType;
+import com.osen.reporting.domain.entry.PostedEntry;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;

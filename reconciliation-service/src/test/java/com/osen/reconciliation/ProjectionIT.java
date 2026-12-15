@@ -3,8 +3,8 @@ package com.osen.reconciliation;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import com.osen.reconciliation.application.port.LedgerProjection;
-import com.osen.reconciliation.domain.Account;
-import com.osen.reconciliation.domain.AccountMovement;
+import com.osen.reconciliation.domain.ledger.Account;
+import com.osen.reconciliation.domain.ledger.AccountMovement;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.nio.file.Files;

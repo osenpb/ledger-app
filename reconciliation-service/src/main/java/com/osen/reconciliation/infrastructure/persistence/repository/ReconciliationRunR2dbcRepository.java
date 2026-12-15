@@ -1,6 +1,6 @@
 package com.osen.reconciliation.infrastructure.persistence.repository;
 
-import com.osen.reconciliation.domain.RunSummary;
+import com.osen.reconciliation.domain.reconciliation.RunSummary;
 import com.osen.reconciliation.infrastructure.persistence.entity.ReconciliationRunEntity;
 import java.util.UUID;
 import org.springframework.data.r2dbc.repository.Query;

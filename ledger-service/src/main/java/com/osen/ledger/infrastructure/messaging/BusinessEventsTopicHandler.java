@@ -1,7 +1,7 @@
 package com.osen.ledger.infrastructure.messaging;
 
-import com.osen.ledger.application.EventPostingService;
-import com.osen.ledger.domain.BusinessEvent;
+import com.osen.ledger.application.service.EventPostingService;
+import com.osen.ledger.domain.posting.BusinessEvent;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.HashMap;

@@ -1,12 +1,12 @@
 package com.osen.reconciliation.infrastructure.persistence;
 
 import com.osen.reconciliation.application.port.ReconciliationRepository;
-import com.osen.reconciliation.domain.ItemStatus;
-import com.osen.reconciliation.domain.NewReconciliationItem;
-import com.osen.reconciliation.domain.ReconciliationItem;
-import com.osen.reconciliation.domain.ReconciliationRun;
-import com.osen.reconciliation.domain.RunKind;
-import com.osen.reconciliation.domain.RunSummary;
+import com.osen.reconciliation.domain.reconciliation.ItemStatus;
+import com.osen.reconciliation.domain.reconciliation.NewReconciliationItem;
+import com.osen.reconciliation.domain.reconciliation.ReconciliationItem;
+import com.osen.reconciliation.domain.reconciliation.ReconciliationRun;
+import com.osen.reconciliation.domain.reconciliation.RunKind;
+import com.osen.reconciliation.domain.reconciliation.RunSummary;
 import com.osen.reconciliation.infrastructure.persistence.entity.ReconciliationItemEntity;
 import com.osen.reconciliation.infrastructure.persistence.entity.ReconciliationRunEntity;
 import com.osen.reconciliation.infrastructure.persistence.repository.ReconciliationItemR2dbcRepository;

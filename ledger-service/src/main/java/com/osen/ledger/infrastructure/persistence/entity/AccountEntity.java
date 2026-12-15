@@ -1,7 +1,7 @@
 package com.osen.ledger.infrastructure.persistence.entity;
 
-import com.osen.ledger.domain.Account;
-import com.osen.ledger.domain.AccountType;
+import com.osen.ledger.domain.account.Account;
+import com.osen.ledger.domain.account.AccountType;
 import java.math.BigDecimal;
 import java.util.UUID;
 import org.springframework.data.annotation.Id;

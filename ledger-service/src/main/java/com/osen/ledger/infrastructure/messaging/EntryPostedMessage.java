@@ -1,8 +1,8 @@
 package com.osen.ledger.infrastructure.messaging;
 
-import com.osen.ledger.domain.Account;
-import com.osen.ledger.domain.JournalEntry;
-import com.osen.ledger.domain.Line;
+import com.osen.ledger.domain.account.Account;
+import com.osen.ledger.domain.journal.JournalEntry;
+import com.osen.ledger.domain.journal.Line;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;

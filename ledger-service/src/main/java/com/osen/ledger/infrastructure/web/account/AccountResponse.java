@@ -1,8 +1,8 @@
 package com.osen.ledger.infrastructure.web.account;
 
-import com.osen.ledger.domain.Account;
-import com.osen.ledger.domain.AccountType;
 import com.osen.ledger.domain.Currencies;
+import com.osen.ledger.domain.account.Account;
+import com.osen.ledger.domain.account.AccountType;
 import java.util.UUID;
 
 public record AccountResponse(

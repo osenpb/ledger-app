@@ -1,6 +1,6 @@
 package com.osen.ledger.infrastructure.messaging;
 
-import com.osen.ledger.domain.Account;
+import com.osen.ledger.domain.account.Account;
 
 /** Mensaje de {@code ledger.accounts.v1}. El ejemplo del contrato está en {@code contracts/account-created.json}. */
 public record AccountCreatedMessage(

@@ -2,7 +2,7 @@ package com.osen.reporting.infrastructure.web;
 
 import static com.osen.reporting.infrastructure.web.LineResponse.money;
 
-import com.osen.reporting.domain.BalanceSheet;
+import com.osen.reporting.domain.statement.BalanceSheet;
 import java.time.Instant;
 import java.util.List;
 

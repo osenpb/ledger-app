@@ -1,6 +1,6 @@
 package com.osen.ledger.application.port;
 
-import com.osen.ledger.domain.ClosedPeriod;
+import com.osen.ledger.domain.period.ClosedPeriod;
 import java.time.Instant;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;

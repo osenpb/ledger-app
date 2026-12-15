@@ -4,12 +4,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import com.osen.reconciliation.domain.AccountMovement;
-import com.osen.reconciliation.domain.BankLine;
-import com.osen.reconciliation.domain.BankMatch;
-import com.osen.reconciliation.domain.BankMatcher;
-import com.osen.reconciliation.domain.InvalidEntryException;
-import com.osen.reconciliation.domain.StatementFormat;
+import com.osen.reconciliation.domain.bank.BankLine;
+import com.osen.reconciliation.domain.bank.BankMatch;
+import com.osen.reconciliation.domain.bank.BankMatcher;
+import com.osen.reconciliation.domain.bank.StatementFormat;
+import com.osen.reconciliation.domain.exception.InvalidEntryException;
+import com.osen.reconciliation.domain.ledger.AccountMovement;
 import com.osen.reconciliation.infrastructure.web.reconciliation.CsvStatementParser;
 import java.io.IOException;
 import java.math.BigDecimal;

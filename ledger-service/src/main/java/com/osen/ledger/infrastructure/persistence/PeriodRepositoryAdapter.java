@@ -1,7 +1,7 @@
 package com.osen.ledger.infrastructure.persistence;
 
 import com.osen.ledger.application.port.PeriodRepository;
-import com.osen.ledger.domain.ClosedPeriod;
+import com.osen.ledger.domain.period.ClosedPeriod;
 import com.osen.ledger.infrastructure.persistence.entity.PeriodCloseEntity;
 import com.osen.ledger.infrastructure.persistence.repository.PeriodCloseR2dbcRepository;
 import java.time.Instant;

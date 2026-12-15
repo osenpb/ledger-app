@@ -1,8 +1,8 @@
 package com.osen.reconciliation.infrastructure.persistence.entity;
 
-import com.osen.reconciliation.domain.DiscrepancyKind;
-import com.osen.reconciliation.domain.ItemStatus;
-import com.osen.reconciliation.domain.ReconciliationItem;
+import com.osen.reconciliation.domain.reconciliation.DiscrepancyKind;
+import com.osen.reconciliation.domain.reconciliation.ItemStatus;
+import com.osen.reconciliation.domain.reconciliation.ReconciliationItem;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;

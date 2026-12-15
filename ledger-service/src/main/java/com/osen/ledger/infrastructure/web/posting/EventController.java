@@ -1,6 +1,6 @@
 package com.osen.ledger.infrastructure.web.posting;
 
-import com.osen.ledger.application.EventPostingService;
+import com.osen.ledger.application.service.EventPostingService;
 import com.osen.ledger.infrastructure.web.entry.EntryResponse;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;

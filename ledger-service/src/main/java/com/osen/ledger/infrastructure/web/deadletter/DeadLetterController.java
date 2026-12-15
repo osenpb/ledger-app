@@ -1,7 +1,7 @@
 package com.osen.ledger.infrastructure.web.deadletter;
 
-import com.osen.ledger.application.DeadLetterService;
-import com.osen.ledger.domain.DeadLetterStatus;
+import com.osen.ledger.application.service.DeadLetterService;
+import com.osen.ledger.domain.deadletter.DeadLetterStatus;
 import jakarta.validation.Valid;
 import java.util.Map;
 import java.util.UUID;

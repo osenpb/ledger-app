@@ -1,7 +1,7 @@
 package com.osen.ledger.infrastructure.web.account;
 
-import com.osen.ledger.domain.AccountType;
-import com.osen.ledger.domain.NewAccount;
+import com.osen.ledger.domain.account.AccountType;
+import com.osen.ledger.domain.account.NewAccount;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
