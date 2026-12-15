@@ -46,6 +46,16 @@
 | An entry is reversed only once | Lock on the original and `UNIQUE (reverses_entry_id)` |
 | No entry without its event | Outbox row written in the same transaction as the entry |
 
+## Architecture
+
+C4 model, level 1 (system context) and level 2 (containers). The editable sources are the SVG files in `docs/architecture/`.
+
+![C4 level 1: system context](docs/architecture/c4-context.png)
+
+![C4 level 2: containers](docs/architecture/c4-containers.png)
+
+The same flow, including the dead letter topic:
+
 ```mermaid
 flowchart LR
   web[React app] -->|REST + SSE| ledger[ledger-service]

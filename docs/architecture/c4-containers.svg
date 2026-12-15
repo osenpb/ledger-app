@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1380 790" width="1380" height="790" role="img" aria-label="C4 level 2: containers of the ledger platform" font-family="Segoe UI, Helvetica, Arial, sans-serif"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3b4658"/></marker><marker id="arr-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3b4658"/></marker></defs><rect width="1380" height="790" fill="#ffffff"/>
+<circle cx="595.0" cy="34" r="14" fill="#08427b" stroke="#052e56" stroke-width="1.5"/>
+<rect x="445" y="40" width="300" height="90" rx="14" fill="#08427b" stroke="#052e56" stroke-width="1.5"/>
+<text x="595.0" y="64" font-size="15" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">Accountant</text>
+<text x="595.0" y="82" font-size="11" font-weight="normal" font-style="italic" fill="#ffffff" text-anchor="middle">[Person]</text>
+<text x="595.0" y="102" font-size="12" font-weight="normal" font-style="normal" fill="#ffffff" text-anchor="middle">Works through the browser</text>
+<rect x="20" y="170" width="1335" height="440" rx="14" fill="none" stroke="#6b7078" stroke-width="1.5" stroke-dasharray="8 5"/>
+<text x="36" y="194" font-size="14" font-weight="bold" font-style="normal" fill="#1b2a41" text-anchor="start">Ledger platform</text>
+<text x="150" y="194" font-size="12" font-weight="normal" font-style="normal" fill="#3b4658" text-anchor="start">[ledger-java monorepo: three independent Spring projects, no shared module]</text>
+<rect x="445" y="210" width="300" height="90" rx="8" fill="#438dd5" stroke="#2e6295" stroke-width="1.5"/>
+<text x="595.0" y="236" font-size="15" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">Web app</text>
+<text x="595.0" y="254" font-size="11" font-weight="normal" font-style="italic" fill="#ffffff" text-anchor="middle">[React 19, Vite, TanStack Query]</text>
+<text x="595.0" y="274" font-size="12" font-weight="normal" font-style="normal" fill="#ffffff" text-anchor="middle">One UI; the Vite proxy routes /api</text>
+<text x="595.0" y="289" font-size="12" font-weight="normal" font-style="normal" fill="#ffffff" text-anchor="middle">to each service</text>
+<polyline points="595,130 595,210" fill="none" stroke="#3b4658" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="603" y="146" font-size="12" font-weight="normal" font-style="normal" fill="#1b2a41" text-anchor="start" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Uses</text>
+<text x="603" y="161" font-size="11" font-weight="normal" font-style="italic" fill="#1b2a41" text-anchor="start" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">[HTTPS]</text>
+<polyline points="595,300 595,340" fill="none" stroke="#3b4658" stroke-width="1.6"/>
+<polyline points="155,340 1035,340" fill="none" stroke="#3b4658" stroke-width="1.6"/>
+<polyline points="155.0,340 155.0,380" fill="none" stroke="#3b4658" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="163.0" y="364" font-size="11" font-weight="normal" font-style="normal" fill="#1b2a41" text-anchor="start" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">REST accounts, entries, periods</text>
+<rect x="40" y="380" width="230" height="110" rx="8" fill="#438dd5" stroke="#2e6295" stroke-width="1.5"/>
+<text x="155.0" y="406" font-size="15" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">ledger-service</text>
+<text x="155.0" y="424" font-size="11" font-weight="normal" font-style="italic" fill="#ffffff" text-anchor="middle">[Spring Boot, WebFlux, R2DBC]</text>
+<text x="155.0" y="444" font-size="12" font-weight="normal" font-style="normal" fill="#ffffff" text-anchor="middle">Source of truth: accounts,</text>
+<text x="155.0" y="459" font-size="12" font-weight="normal" font-style="normal" fill="#ffffff" text-anchor="middle">journal entries, periods,</text>
+<text x="155.0" y="474" font-size="12" font-weight="normal" font-style="normal" fill="#ffffff" text-anchor="middle">trial balance</text>
+<text x="262" y="482" font-size="10" font-weight="normal" font-style="normal" fill="#dbe8f7" text-anchor="end">:8084</text>
+<polyline points="270,435 330,435" fill="none" stroke="#3b4658" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="300" y="426" font-size="10" font-weight="normal" font-style="normal" fill="#1b2a41" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">R2DBC</text>
+<path d="M330,401 a62.0,9 0 0 1 124,0 v68 a62.0,9 0 0 1 -124,0 z" fill="#438dd5" stroke="#2e6295" stroke-width="1.5"/>
+<ellipse cx="392.0" cy="401" rx="62.0" ry="9" fill="#438dd5" stroke="#2e6295" stroke-width="1.5"/>
+<text x="392.0" y="430" font-size="13" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">ledger_db</text>
+<text x="392.0" y="447" font-size="11" font-weight="normal" font-style="italic" fill="#ffffff" text-anchor="middle">[PostgreSQL 16]</text>
+<polyline points="595.0,340 595.0,380" fill="none" stroke="#3b4658" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="603.0" y="364" font-size="11" font-weight="normal" font-style="normal" fill="#1b2a41" text-anchor="start" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">REST /api/reconciliations, /api/bank-*</text>
+<rect x="480" y="380" width="230" height="110" rx="8" fill="#438dd5" stroke="#2e6295" stroke-width="1.5"/>
+<text x="595.0" y="406" font-size="15" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">reconciliation-service</text>
+<text x="595.0" y="424" font-size="11" font-weight="normal" font-style="italic" fill="#ffffff" text-anchor="middle">[Spring Boot, WebFlux, R2DBC]</text>
+<text x="595.0" y="444" font-size="12" font-weight="normal" font-style="normal" fill="#ffffff" text-anchor="middle">Matches the ledger against its</text>
+<text x="595.0" y="459" font-size="12" font-weight="normal" font-style="normal" fill="#ffffff" text-anchor="middle">own entries and bank CSV</text>
+<text x="595.0" y="474" font-size="12" font-weight="normal" font-style="normal" fill="#ffffff" text-anchor="middle">statements</text>
+<text x="702" y="482" font-size="10" font-weight="normal" font-style="normal" fill="#dbe8f7" text-anchor="end">:8085</text>
+<polyline points="710,435 770,435" fill="none" stroke="#3b4658" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="740" y="426" font-size="10" font-weight="normal" font-style="normal" fill="#1b2a41" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">R2DBC</text>
+<path d="M770,401 a62.0,9 0 0 1 124,0 v68 a62.0,9 0 0 1 -124,0 z" fill="#438dd5" stroke="#2e6295" stroke-width="1.5"/>
+<ellipse cx="832.0" cy="401" rx="62.0" ry="9" fill="#438dd5" stroke="#2e6295" stroke-width="1.5"/>
+<text x="832.0" y="430" font-size="13" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">reconciliation_db</text>
+<text x="832.0" y="447" font-size="11" font-weight="normal" font-style="italic" fill="#ffffff" text-anchor="middle">[PostgreSQL 16]</text>
+<polyline points="1035.0,340 1035.0,380" fill="none" stroke="#3b4658" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="1043.0" y="364" font-size="11" font-weight="normal" font-style="normal" fill="#1b2a41" text-anchor="start" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">REST /api/reports</text>
+<rect x="920" y="380" width="230" height="110" rx="8" fill="#438dd5" stroke="#2e6295" stroke-width="1.5"/>
+<text x="1035.0" y="406" font-size="15" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">reporting-service</text>
+<text x="1035.0" y="424" font-size="11" font-weight="normal" font-style="italic" fill="#ffffff" text-anchor="middle">[Spring Boot, WebFlux, R2DBC]</text>
+<text x="1035.0" y="444" font-size="12" font-weight="normal" font-style="normal" fill="#ffffff" text-anchor="middle">Balance sheet and income</text>
+<text x="1035.0" y="459" font-size="12" font-weight="normal" font-style="normal" fill="#ffffff" text-anchor="middle">statement per currency</text>
+<text x="1035.0" y="474" font-size="12" font-weight="normal" font-style="normal" fill="#ffffff" text-anchor="middle">from ledger events</text>
+<text x="1142" y="482" font-size="10" font-weight="normal" font-style="normal" fill="#dbe8f7" text-anchor="end">:8086</text>
+<polyline points="1150,435 1210,435" fill="none" stroke="#3b4658" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="1180" y="426" font-size="10" font-weight="normal" font-style="normal" fill="#1b2a41" text-anchor="middle" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">R2DBC</text>
+<path d="M1210,401 a62.0,9 0 0 1 124,0 v68 a62.0,9 0 0 1 -124,0 z" fill="#438dd5" stroke="#2e6295" stroke-width="1.5"/>
+<ellipse cx="1272.0" cy="401" rx="62.0" ry="9" fill="#438dd5" stroke="#2e6295" stroke-width="1.5"/>
+<text x="1272.0" y="430" font-size="13" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">reporting_db</text>
+<text x="1272.0" y="447" font-size="11" font-weight="normal" font-style="italic" fill="#ffffff" text-anchor="middle">[PostgreSQL 16]</text>
+<rect x="40" y="540" width="1300" height="56" rx="10" fill="#e8eef7" stroke="#2e6295" stroke-width="1.5"/>
+<text x="60" y="564" font-size="14" font-weight="bold" font-style="normal" fill="#1b2a41" text-anchor="start">Apache Kafka</text>
+<text x="60" y="582" font-size="11" font-weight="normal" font-style="italic" fill="#1b2a41" text-anchor="start">[container, KRaft, 4.2]</text>
+<rect x="300" y="553" width="240" height="30" rx="15" fill="#ffffff" stroke="#2e6295" stroke-width="1.2"/>
+<text x="420.0" y="573" font-size="12" font-weight="normal" font-style="normal" fill="#1b2a41" text-anchor="middle">commissions.events.v1</text>
+<rect x="570" y="553" width="200" height="30" rx="15" fill="#ffffff" stroke="#2e6295" stroke-width="1.2"/>
+<text x="670.0" y="573" font-size="12" font-weight="normal" font-style="normal" fill="#1b2a41" text-anchor="middle">ledger.accounts.v1</text>
+<rect x="800" y="553" width="200" height="30" rx="15" fill="#ffffff" stroke="#2e6295" stroke-width="1.2"/>
+<text x="900.0" y="573" font-size="12" font-weight="normal" font-style="normal" fill="#1b2a41" text-anchor="middle">ledger.entries.v1</text>
+<text x="1010" y="564" font-size="11" font-weight="normal" font-style="italic" fill="#1b2a41" text-anchor="start">Topics with outbox on the producer</text>
+<text x="1010" y="580" font-size="11" font-weight="normal" font-style="italic" fill="#1b2a41" text-anchor="start">and idempotent consumers</text>
+<polyline points="90,540 90,490" fill="none" stroke="#3b4658" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="98" y="512" font-size="11" font-weight="normal" font-style="normal" fill="#1b2a41" text-anchor="start" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Consumes commission</text>
+<text x="98" y="526" font-size="11" font-weight="normal" font-style="normal" fill="#1b2a41" text-anchor="start" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">events</text>
+<polyline points="250,490 250,540" fill="none" stroke="#3b4658" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="258" y="512" font-size="11" font-weight="normal" font-style="normal" fill="#1b2a41" text-anchor="start" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Publishes AccountCreated</text>
+<text x="258" y="526" font-size="11" font-weight="normal" font-style="normal" fill="#1b2a41" text-anchor="start" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">and EntryPosted</text>
+<polyline points="540,540 540,490" fill="none" stroke="#3b4658" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="548" y="512" font-size="11" font-weight="normal" font-style="normal" fill="#1b2a41" text-anchor="start" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Consumes account and</text>
+<text x="548" y="526" font-size="11" font-weight="normal" font-style="normal" fill="#1b2a41" text-anchor="start" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">entry events</text>
+<polyline points="980,540 980,490" fill="none" stroke="#3b4658" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="988" y="512" font-size="11" font-weight="normal" font-style="normal" fill="#1b2a41" text-anchor="start" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Consumes account and</text>
+<text x="988" y="526" font-size="11" font-weight="normal" font-style="normal" fill="#1b2a41" text-anchor="start" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">entry events</text>
+<rect x="40" y="660" width="300" height="100" rx="8" fill="#8a8f98" stroke="#6b7078" stroke-width="1.5"/>
+<text x="190.0" y="686" font-size="15" font-weight="bold" font-style="normal" fill="#ffffff" text-anchor="middle">commission-engine</text>
+<text x="190.0" y="704" font-size="11" font-weight="normal" font-style="italic" fill="#ffffff" text-anchor="middle">[Software system]</text>
+<text x="190.0" y="724" font-size="12" font-weight="normal" font-style="normal" fill="#ffffff" text-anchor="middle">Calculates commissions; publishes</text>
+<text x="190.0" y="739" font-size="12" font-weight="normal" font-style="normal" fill="#ffffff" text-anchor="middle">events through its outbox</text>
+<polyline points="190,660 190,596" fill="none" stroke="#3b4658" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="198" y="640" font-size="11" font-weight="normal" font-style="normal" fill="#1b2a41" text-anchor="start" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Publishes commission events</text>
+<rect x="880" y="650" width="22" height="16" rx="4" fill="#08427b" stroke="#052e56"/>
+<text x="912" y="663" font-size="12" font-weight="normal" font-style="normal" fill="#1b2a41" text-anchor="start">Person</text>
+<rect x="880" y="676" width="22" height="16" rx="4" fill="#438dd5" stroke="#2e6295"/>
+<text x="912" y="689" font-size="12" font-weight="normal" font-style="normal" fill="#1b2a41" text-anchor="start">Container inside the platform</text>
+<rect x="880" y="702" width="22" height="16" rx="4" fill="#8a8f98" stroke="#6b7078"/>
+<text x="912" y="715" font-size="12" font-weight="normal" font-style="normal" fill="#1b2a41" text-anchor="start">External software system</text>
+</svg>
