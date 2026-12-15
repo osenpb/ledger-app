@@ -34,6 +34,50 @@ services:
       KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
     ports:
       - "29092:29092"
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1"]
+      interval: 5s
+      retries: 20
+
+  ledger-service:
+    profiles: [app]
+    build: ./ledger-service
+    environment:
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      KAFKA_BOOTSTRAP: kafka:9092
+      LEDGER_MESSAGING_ENABLED: "true"
+    ports:
+      - "8084:8084"
+    depends_on:
+      postgres: {condition: service_healthy}
+      kafka: {condition: service_healthy}
+
+  reconciliation-service:
+    profiles: [app]
+    build: ./reconciliation-service
+    environment:
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      KAFKA_BOOTSTRAP: kafka:9092
+    ports:
+      - "8085:8085"
+    depends_on:
+      postgres: {condition: service_healthy}
+      kafka: {condition: service_healthy}
+
+  reporting-service:
+    profiles: [app]
+    build: ./reporting-service
+    environment:
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      KAFKA_BOOTSTRAP: kafka:9092
+    ports:
+      - "8086:8086"
+    depends_on:
+      postgres: {condition: service_healthy}
+      kafka: {condition: service_healthy}
 
 volumes:
   postgres_data:
