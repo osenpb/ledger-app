@@ -64,7 +64,17 @@ A message that cannot be processed goes to a `.dlt` topic of its consumer. The l
 
 ## Run it
 
-Requires Java 21, Node 24 and Docker.
+Requires Docker. Java 21 and Node 24 are only needed to run the services from source.
+
+### Everything in containers
+
+```bash
+docker compose --profile app up -d --build
+```
+
+It builds and starts PostgreSQL, Kafka, the three services and the web app (nginx). Open http://localhost:5173. The APIs are on ports 8084 (ledger), 8085 (reconciliation) and 8086 (reporting). Stop it with `docker compose --profile app down`.
+
+### From source
 
 ```bash
 docker compose up -d                  # PostgreSQL on port 5437, Kafka on 29092
@@ -85,17 +95,11 @@ npm run dev                           # web app on http://localhost:5173
 
 Without `LEDGER_MESSAGING_ENABLED=true` the ledger works, but reconciliation receives no entries.
 
-If the PostgreSQL volume already existed, create the other two databases once:
+If the PostgreSQL volume already existed, create the other two databases once (this applies to both ways of running):
 
 ```bash
 docker compose exec postgres psql -U postgres -f /docker-entrypoint-initdb.d/01-reconciliation.sql
 docker compose exec postgres psql -U postgres -f /docker-entrypoint-initdb.d/02-reporting.sql
-```
-
-To run the three services in containers instead (the front end still runs with `npm run dev`):
-
-```bash
-docker compose --profile app up -d --build
 ```
 
 The web app has an optional login (`VITE_AUTH_ENABLED=true`) that expects a separate identity service on port 8080. It is off by default.
