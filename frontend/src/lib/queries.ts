@@ -23,6 +23,13 @@ export const useRecentEntries = () =>
 
 export const useRuns = () => useQuery({ queryKey: ['runs'], queryFn: () => api<RunSummary[]>('/api/reconciliations') })
 
+export const useProjectionStatus = () =>
+  useQuery({
+    queryKey: ['projection-status'],
+    queryFn: () => api<{ lastEntryPostedAt: string | null }>('/api/reconciliations/status'),
+    refetchInterval: 15_000,
+  })
+
 export const useRun = (id: string | undefined) =>
   useQuery({ queryKey: ['runs', id], queryFn: () => api<ReconciliationRun>(`/api/reconciliations/${id}`), enabled: !!id })
 
