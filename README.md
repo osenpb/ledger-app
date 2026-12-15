@@ -50,6 +50,7 @@
 flowchart LR
   web[React app] -->|REST + SSE| ledger[ledger-service]
   web -->|REST| recon[reconciliation-service]
+  web -->|REST| report[reporting-service]
   system[Business system] -->|REST| ledger
   system -->|events| kafka[(Kafka)]
   kafka --> ledger
@@ -58,7 +59,9 @@ flowchart LR
   ledger -->|R2DBC| ledgerdb[(ledger_db)]
   ledger -->|EntryPosted, AccountCreated| kafka
   kafka -->|ledger.entries.v1, ledger.accounts.v1| recon
+  kafka -->|ledger.entries.v1, ledger.accounts.v1| report
   recon -->|R2DBC| recondb[(reconciliation_db)]
+  report -->|R2DBC| reportdb[(reporting_db)]
 ```
 
 ## Run it
@@ -74,6 +77,9 @@ LEDGER_MESSAGING_ENABLED=true ./mvnw spring-boot:run   # API on http://localhost
 cd ../reconciliation-service          # in another terminal
 ./mvnw spring-boot:run                # API on http://localhost:8085
 
+cd ../reporting-service               # in another terminal
+./mvnw spring-boot:run                # API on http://localhost:8086
+
 cd ../frontend                        # in another terminal
 npm ci
 npm run dev                           # web app on http://localhost:5173
@@ -81,10 +87,17 @@ npm run dev                           # web app on http://localhost:5173
 
 Without `LEDGER_MESSAGING_ENABLED=true` the ledger works, but reconciliation receives no entries.
 
-If the PostgreSQL volume already existed, create the second database once:
+If the PostgreSQL volume already existed, create the other two databases once:
 
 ```bash
 docker compose exec postgres psql -U postgres -f /docker-entrypoint-initdb.d/01-reconciliation.sql
+docker compose exec postgres psql -U postgres -f /docker-entrypoint-initdb.d/02-reporting.sql
+```
+
+To run the three services in containers instead (the front end still runs with `npm run dev`):
+
+```bash
+docker compose --profile app up -d --build
 ```
 
 The web app has an optional login (`VITE_AUTH_ENABLED=true`) that expects a separate identity service on port 8080. It is off by default.
@@ -92,7 +105,7 @@ The web app has an optional login (`VITE_AUTH_ENABLED=true`) that expects a sepa
 ## Tests
 
 ```bash
-cd ledger-service        # or reconciliation-service
+cd ledger-service        # or reconciliation-service, or reporting-service
 ./mvnw verify            # unit and integration tests, format check and SpotBugs (needs Docker)
 ./mvnw spotless:apply    # formats the code
 ```
@@ -117,11 +130,11 @@ The ledger also has a dedicated consumer for a commissions engine (`commissions.
 
 ## Published events
 
-With messaging enabled, every new entry (reversals included) is published to `ledger.entries.v1` as `EntryPosted`; see the [example](contracts/entry-posted.json). New accounts go to `ledger.accounts.v1` as `AccountCreated` ([example](contracts/account-created.json)). Delivery is at least once, so consumers must ignore an `entryId` they have already seen. With messaging disabled, entries wait in the outbox and are sent when it is turned on.
+With messaging enabled, every new entry (reversals included) is published to `ledger.entries.v1` as `EntryPosted`; see the [example](contracts/entry-posted.json). New accounts go to `ledger.accounts.v1` as `AccountCreated` ([example](contracts/account-created.json)). Delivery is at least once, so consumers must ignore an `entryId` they have already seen. Reconciliation and reporting each keep their own copy of both topics. With messaging disabled, entries wait in the outbox and are sent when it is turned on.
 
 ## API
 
-The reconciliation and bank routes are served by `reconciliation-service` (port 8085), from its own copy of the ledger; `GET /api/reconciliations/status` tells how recent that copy is. The rest is served by the ledger (port 8084).
+The reconciliation and bank routes are served by `reconciliation-service` (port 8085) and the report routes by `reporting-service` (port 8086), each from its own copy of the ledger; `GET /api/reconciliations/status` and `GET /api/reports/status` tell how recent that copy is. The rest is served by the ledger (port 8084).
 
 | Method | Path | Notes |
 |---|---|---|
@@ -137,6 +150,8 @@ The reconciliation and bank routes are served by `reconciliation-service` (port 
 | PATCH | `/api/reconciliations/items/{id}` | resolve, ignore or reopen a difference |
 | POST | `/api/bank-reconciliations` | run against a CSV bank statement ([sample](reconciliation-service/samples/extracto-ejemplo.csv)) |
 | GET, PUT, DELETE | `/api/bank-formats/{accountCode}` | CSV format of a bank account |
+| GET | `/api/reports/balance-sheet` | assets, liabilities and equity per currency up to `asOf`; `balanced` says whether they add up |
+| GET | `/api/reports/income-statement` | revenue, expenses and net income per currency for `from` (inclusive) to `to` (exclusive) |
 | GET | `/api/trial-balance` | debits and credits by account at a date |
 | GET, POST | `/api/periods`, `/api/periods/close` | period close |
 | GET | `/api/dead-letters` | failed events; `POST /{id}/reprocess` and `/{id}/discard` |
@@ -149,6 +164,7 @@ Health is at `/actuator/health`, and the metric `ledger.dead_letters.pending` te
 ```
 ledger-service/           accounts, entries, periods (Maven project)
 reconciliation-service/   source and bank reconciliation (Maven project)
+reporting-service/        balance sheet and income statement (Maven project)
 contracts/                examples of the published messages
 frontend/                 React app
 docker-compose.yml        PostgreSQL and Kafka
