@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Exclusions for SpotBugs. Each one says why; add a new one only with its reason. -->
+<FindBugsFilter>
+    <!--
+        EI_EXPOSE_REP / EI_EXPOSE_REP2: services, adapters and controllers keep the collaborators injected by the
+        constructor, and records carry lists that are built once and only read. A false positive in both cases here.
+    -->
+    <Match>
+        <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2"/>
+    </Match>
+</FindBugsFilter>

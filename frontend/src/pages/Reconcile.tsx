@@ -3,7 +3,7 @@ import { useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Badge, Button, Card, ErrorBox, Field, Input, inputCls, Loading, PageTitle, Table, Td, Th } from '../components/ui'
 import { formatDateTime } from '../lib/format'
-import { useRun, useRuns } from '../lib/queries'
+import { useProjectionStatus, useRun, useRuns } from '../lib/queries'
 import { api } from '../lib/api'
 import type { ItemStatus, Reconciliation, ReconciliationItem, RunKind } from '../lib/types'
 import { BankReconcile } from './BankReconcile'
@@ -45,6 +45,7 @@ export function Reconcile() {
   return (
     <>
       <PageTitle>Conciliación</PageTitle>
+      <ProjectionNotice />
       <Card
         title={mode === 'SOURCE' ? 'Sistema de origen' : 'Extracto bancario'}
         actions={
@@ -93,6 +94,20 @@ const STATUS: Record<ItemStatus, [string, 'warning' | 'success' | 'gray']> = {
 const KIND = { MISSING: 'Falta en el ledger', UNEXPECTED: 'Sobra en el ledger', MISMATCH: 'Monto distinto' }
 const BANK_KIND = { MISSING: 'Está en el banco, falta en el ledger', UNEXPECTED: 'Está en el ledger, no en el banco', MISMATCH: 'Monto distinto' }
 const RUN_KIND: Record<RunKind, string> = { SOURCE: 'Origen', BANK: 'Banco' }
+
+function ProjectionNotice() {
+  const status = useProjectionStatus()
+  if (status.isError) return <p className="mb-3 text-sm text-red-600">No se pudo consultar hasta cuándo llegan los datos del ledger.</p>
+  if (!status.data) return null
+  const last = status.data.lastEntryPostedAt
+  return (
+    <p className="mb-3 text-sm text-gray-600">
+      {last
+        ? `Datos del ledger hasta ${formatDateTime(last)}. Un asiento más reciente puede aparecer como faltante.`
+        : 'Todavía no ha llegado ningún asiento del ledger a este servicio.'}
+    </p>
+  )
+}
 
 function Runs() {
   const runs = useRuns()

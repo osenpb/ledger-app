@@ -1,0 +1,30 @@
+{
+  "eventType": "EntryPosted",
+  "schemaVersion": 1,
+  "entryId": "7f1c0f6e-2b7a-4a53-9a53-0c3f3a1d9b10",
+  "sourceSystem": "pos",
+  "externalId": "op-123",
+  "description": "Sale",
+  "occurredAt": "2026-12-10T12:00:00Z",
+  "postedAt": "2026-12-10T12:00:01Z",
+  "reversesEntryId": null,
+  "metadata": { "eventType": "PaymentReceived" },
+  "lines": [
+    {
+      "accountCode": "bank:main",
+      "accountName": "Bank",
+      "accountType": "ASSET",
+      "side": "DEBIT",
+      "amount": "50.00",
+      "currency": "PEN"
+    },
+    {
+      "accountCode": "income:sales",
+      "accountName": "Sales",
+      "accountType": "REVENUE",
+      "side": "CREDIT",
+      "amount": "50.00",
+      "currency": "PEN"
+    }
+  ]
+}

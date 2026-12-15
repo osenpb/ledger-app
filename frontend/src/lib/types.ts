@@ -152,6 +152,36 @@ export interface ClosedPeriod {
   note: string | null
 }
 
+export interface ReportLine { code: string; name: string; amount: string }
+
+export interface BalanceSheet {
+  asOf: string
+  currencies: {
+    currency: string
+    assets: ReportLine[]
+    liabilities: ReportLine[]
+    equity: ReportLine[]
+    currentEarnings: string
+    totalAssets: string
+    totalLiabilities: string
+    totalEquity: string
+    balanced: boolean
+  }[]
+}
+
+export interface IncomeStatement {
+  from: string
+  to: string
+  currencies: {
+    currency: string
+    revenue: ReportLine[]
+    expenses: ReportLine[]
+    totalRevenue: string
+    totalExpenses: string
+    netIncome: string
+  }[]
+}
+
 export interface TrialBalance {
   asOf: string | null
   rows: { accountId: string; code: string; name: string; type: string; currency: string; debit: string; credit: string }[]

@@ -15,6 +15,7 @@ import { Login } from './pages/Login'
 import { Movements } from './pages/Movements'
 import { NewEntry } from './pages/NewEntry'
 import { Reconcile } from './pages/Reconcile'
+import { Reports } from './pages/Reports'
 import { DeadLetters } from './pages/DeadLetters'
 import { TrialBalancePage } from './pages/TrialBalance'
 import { Rules } from './pages/Rules'
@@ -37,6 +38,7 @@ function Gate() {
         <Route path="reconcile/:runId" element={<Reconcile />} />
         <Route path="dead-letters" element={<DeadLetters />} />
         <Route path="trial-balance" element={<TrialBalancePage />} />
+        <Route path="reports" element={<Reports />} />
         <Route path="rules" element={<Rules />} />
         <Route path="integrity" element={<Integrity />} />
       </Route>

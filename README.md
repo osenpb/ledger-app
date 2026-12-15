@@ -44,36 +44,62 @@
 | No overdraft on accounts that do not allow it | Account locking and `CHECK` |
 | No deadlocks between crossed entries | Accounts are locked in id order |
 | An entry is reversed only once | Lock on the original and `UNIQUE (reverses_entry_id)` |
+| No entry without its event | Outbox row written in the same transaction as the entry |
 
-```mermaid
-flowchart LR
-  web[React app] -->|REST + SSE| api[Ledger API]
-  system[Business system] -->|REST| api
-  system -->|events| kafka[(Kafka)]
-  kafka --> api
-  kafka -.->|failed events| dlt[(Dead letter topic)]
-  dlt --> api
-  api -->|R2DBC| db[(PostgreSQL)]
-```
+## Architecture
+
+Diagrams follow the [C4 model](https://c4model.com), levels 1 and 2. Levels 3 and 4 (components and code) are left out on purpose: they would only repeat the package structure of each service. The editable sources are the SVG files in `docs/architecture/`.
+
+### Level 1 - System context
+
+![C4 level 1: an accountant uses the ledger platform, which receives commission events](docs/architecture/c4-context.png)
+
+### Level 2 - Containers
+
+![C4 level 2: containers of the ledger platform, with services, Kafka topics and databases](docs/architecture/c4-containers.png)
+
+Dashed arrows are calls or events. An arrow into the Kafka box means the service publishes; an arrow out of it means the service consumes. The three databases are separate schemas in one PostgreSQL container.
+
+A message that cannot be processed goes to a `.dlt` topic of its consumer. The ledger also stores its own dead letters in the database, so they can be listed and reprocessed through the API.
 
 ## Run it
 
-Requires Java 21, Node 24 and Docker.
+Requires Docker. Java 21 and Node 24 are only needed to run the services from source.
+
+### Everything in containers
 
 ```bash
-docker compose up -d                  # PostgreSQL on port 5437
-./mvnw spring-boot:run                # API on http://localhost:8084
+docker compose --profile app up -d --build
+```
 
-cd frontend
+It builds and starts PostgreSQL, Kafka, the three services and the web app (nginx). Open http://localhost:5173. The APIs are on ports 8084 (ledger), 8085 (reconciliation) and 8086 (reporting). Stop it with `docker compose --profile app down`.
+
+### From source
+
+```bash
+docker compose up -d                  # PostgreSQL on port 5437, Kafka on 29092
+
+cd ledger-service
+LEDGER_MESSAGING_ENABLED=true ./mvnw spring-boot:run   # API on http://localhost:8084
+
+cd ../reconciliation-service          # in another terminal
+./mvnw spring-boot:run                # API on http://localhost:8085
+
+cd ../reporting-service               # in another terminal
+./mvnw spring-boot:run                # API on http://localhost:8086
+
+cd ../frontend                        # in another terminal
 npm ci
 npm run dev                           # web app on http://localhost:5173
 ```
 
-To consume events from Kafka:
+Without `LEDGER_MESSAGING_ENABLED=true` the ledger works, but reconciliation receives no entries.
+
+If the PostgreSQL volume already existed, create the other two databases once (this applies to both ways of running):
 
 ```bash
-docker compose --profile messaging up -d
-LEDGER_MESSAGING_ENABLED=true ./mvnw spring-boot:run
+docker compose exec postgres psql -U postgres -f /docker-entrypoint-initdb.d/01-reconciliation.sql
+docker compose exec postgres psql -U postgres -f /docker-entrypoint-initdb.d/02-reporting.sql
 ```
 
 The web app has an optional login (`VITE_AUTH_ENABLED=true`) that expects a separate identity service on port 8080. It is off by default.
@@ -81,6 +107,7 @@ The web app has an optional login (`VITE_AUTH_ENABLED=true`) that expects a sepa
 ## Tests
 
 ```bash
+cd ledger-service        # or reconciliation-service, or reporting-service
 ./mvnw verify            # unit and integration tests, format check and SpotBugs (needs Docker)
 ./mvnw spotless:apply    # formats the code
 ```
@@ -103,7 +130,13 @@ The integration tests start their own PostgreSQL and Kafka with Testcontainers.
 
 The ledger also has a dedicated consumer for a commissions engine (`commissions.events.v1`): accrued, reversed and paid commissions are posted with fixed rules. Failures are retried with backoff and end up in the dead letter topic.
 
+## Published events
+
+With messaging enabled, every new entry (reversals included) is published to `ledger.entries.v1` as `EntryPosted`; see the [example](contracts/entry-posted.json). New accounts go to `ledger.accounts.v1` as `AccountCreated` ([example](contracts/account-created.json)). Delivery is at least once, so consumers must ignore an `entryId` they have already seen. Reconciliation and reporting each keep their own copy of both topics. With messaging disabled, entries wait in the outbox and are sent when it is turned on.
+
 ## API
+
+The reconciliation and bank routes are served by `reconciliation-service` (port 8085) and the report routes by `reporting-service` (port 8086), each from its own copy of the ledger; `GET /api/reconciliations/status` and `GET /api/reports/status` tell how recent that copy is. The rest is served by the ledger (port 8084).
 
 | Method | Path | Notes |
 |---|---|---|
@@ -117,8 +150,10 @@ The ledger also has a dedicated consumer for a commissions engine (`commissions.
 | GET, PUT, DELETE | `/api/posting-rules` | posting rules |
 | GET, POST | `/api/reconciliations` | run history, new run against a source system |
 | PATCH | `/api/reconciliations/items/{id}` | resolve, ignore or reopen a difference |
-| POST | `/api/bank-reconciliations` | run against a CSV bank statement ([sample](samples/extracto-ejemplo.csv)) |
+| POST | `/api/bank-reconciliations` | run against a CSV bank statement ([sample](reconciliation-service/samples/extracto-ejemplo.csv)) |
 | GET, PUT, DELETE | `/api/bank-formats/{accountCode}` | CSV format of a bank account |
+| GET | `/api/reports/balance-sheet` | assets, liabilities and equity per currency up to `asOf`; `balanced` says whether they add up |
+| GET | `/api/reports/income-statement` | revenue, expenses and net income per currency for `from` (inclusive) to `to` (exclusive) |
 | GET | `/api/trial-balance` | debits and credits by account at a date |
 | GET, POST | `/api/periods`, `/api/periods/close` | period close |
 | GET | `/api/dead-letters` | failed events; `POST /{id}/reprocess` and `/{id}/discard` |
@@ -128,7 +163,16 @@ Health is at `/actuator/health`, and the metric `ledger.dead_letters.pending` te
 
 ## Under the hood
 
-Hexagonal layout: `domain` holds the rules and does not depend on Spring, `application` holds the use cases and their ports, `infrastructure` holds the controllers, messaging and R2DBC persistence. Flyway manages the schema. The front end uses TanStack Query and Tailwind CSS.
+```
+ledger-service/           accounts, entries, periods (Maven project)
+reconciliation-service/   source and bank reconciliation (Maven project)
+reporting-service/        balance sheet and income statement (Maven project)
+contracts/                examples of the published messages
+frontend/                 React app
+docker-compose.yml        PostgreSQL and Kafka
+```
+
+Each service has a hexagonal layout: `domain` holds the rules and does not depend on Spring, `application` holds the use cases and their ports, `infrastructure` holds the controllers, messaging and R2DBC persistence. Flyway manages the schema. The front end uses TanStack Query and Tailwind CSS.
 
 ## Not done yet
 

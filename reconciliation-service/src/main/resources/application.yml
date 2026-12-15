@@ -1,0 +1,39 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: reconciliation-service
+  r2dbc:
+    url: r2dbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5437}/reconciliation_db
+    username: ${DB_USER:reconciliation}
+    password: ${DB_PASSWORD:reconciliation}
+  flyway:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5437}/reconciliation_db
+    user: ${DB_USER:reconciliation}
+    password: ${DB_PASSWORD:reconciliation}
+  webflux:
+    problemdetails:
+      enabled: true
+  codec:
+    max-in-memory-size: 5MB # extractos bancarios CSV
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:29092}
+    consumer:
+      group-id: reconciliation
+      auto-offset-reset: earliest
+    producer:
+      acks: all
+    listener:
+      ack-mode: record
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+reconciliation:
+  topics:
+    entries: ledger.entries.v1
+    accounts: ledger.accounts.v1
