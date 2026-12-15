@@ -2,6 +2,7 @@ package com.osen.ledger.application;
 
 import com.osen.ledger.application.port.AccountRepository;
 import com.osen.ledger.application.port.EntryEvents;
+import com.osen.ledger.application.port.EntryOutbox;
 import com.osen.ledger.application.port.JournalRepository;
 import com.osen.ledger.application.port.PeriodRepository;
 import com.osen.ledger.application.port.TransactionBoundary;
@@ -35,18 +36,21 @@ public class PostingService {
     private final TransactionBoundary transaction;
     private final EntryEvents events;
     private final PeriodRepository periods;
+    private final EntryOutbox outbox;
 
     public PostingService(
             AccountRepository accounts,
             JournalRepository journal,
             TransactionBoundary transaction,
             EntryEvents events,
-            PeriodRepository periods) {
+            PeriodRepository periods,
+            EntryOutbox outbox) {
         this.accounts = accounts;
         this.journal = journal;
         this.transaction = transaction;
         this.events = events;
         this.periods = periods;
+        this.outbox = outbox;
     }
 
     public Mono<PostingResult> post(NewEntry request) {
@@ -123,10 +127,10 @@ public class PostingService {
                     return journal.insertLines(id, posting.lines())
                             .then(Flux.fromIterable(posting.balances().entrySet())
                                     .concatMap(balance -> accounts.updateBalance(balance.getKey(), balance.getValue()))
-                                    .then());
-                })
-                .then(Mono.defer(() -> get(id)))
-                .map(entry -> new PostingResult(entry, false));
+                                    .then())
+                            .then(Mono.defer(() -> get(id)))
+                            .flatMap(entry -> outbox.add(entry, locked).thenReturn(new PostingResult(entry, false)));
+                });
     }
 
     // Solo lo nuevo, y solo con la transacción ya confirmada: un reenvío o un rollback no se anuncian.

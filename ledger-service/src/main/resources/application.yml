@@ -41,3 +41,4 @@ ledger:
     enabled: ${LEDGER_MESSAGING_ENABLED:false}
     commissions-topic: commissions.events.v1
     events-topic: ledger.events.v1
+    entries-topic: ledger.entries.v1

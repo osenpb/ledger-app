@@ -25,9 +25,12 @@ public class KafkaConsumerConfig {
     @Bean
     KafkaAdmin.NewTopics ledgerTopics(
             @Value("${ledger.messaging.commissions-topic}") String commissions,
-            @Value("${ledger.messaging.events-topic}") String events) {
-        return new KafkaAdmin.NewTopics(Stream.of(commissions, events)
-                .flatMap(topic -> Stream.of(topic, topic + DLT_SUFFIX))
+            @Value("${ledger.messaging.events-topic}") String events,
+            @Value("${ledger.messaging.entries-topic}") String entries) {
+        // entries es de salida: este servicio no lo consume, así que no tiene DLT.
+        return new KafkaAdmin.NewTopics(Stream.concat(
+                        Stream.of(commissions, events).flatMap(topic -> Stream.of(topic, topic + DLT_SUFFIX)),
+                        Stream.of(entries))
                 .map(topic -> TopicBuilder.name(topic).partitions(3).replicas(1).build())
                 .toArray(org.apache.kafka.clients.admin.NewTopic[]::new));
     }

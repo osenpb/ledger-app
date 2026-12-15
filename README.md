@@ -44,6 +44,7 @@
 | No overdraft on accounts that do not allow it | Account locking and `CHECK` |
 | No deadlocks between crossed entries | Accounts are locked in id order |
 | An entry is reversed only once | Lock on the original and `UNIQUE (reverses_entry_id)` |
+| No entry without its event | Outbox row written in the same transaction as the entry |
 
 ```mermaid
 flowchart LR
@@ -54,6 +55,7 @@ flowchart LR
   kafka -.->|failed events| dlt[(Dead letter topic)]
   dlt --> api
   api -->|R2DBC| db[(PostgreSQL)]
+  api -->|EntryPosted| kafka
 ```
 
 ## Run it
@@ -71,7 +73,7 @@ npm ci
 npm run dev                           # web app on http://localhost:5173
 ```
 
-To consume events from Kafka:
+To consume and publish events through Kafka:
 
 ```bash
 docker compose --profile messaging up -d
@@ -107,6 +109,10 @@ The integration tests start their own PostgreSQL and Kafka with Testcontainers.
 
 The ledger also has a dedicated consumer for a commissions engine (`commissions.events.v1`): accrued, reversed and paid commissions are posted with fixed rules. Failures are retried with backoff and end up in the dead letter topic.
 
+## Published events
+
+With messaging enabled, every new entry (reversals included) is published to `ledger.entries.v1` as `EntryPosted`; see the [example](contracts/entry-posted.json). Delivery is at least once, so consumers must ignore an `entryId` they have already seen. With messaging disabled, entries wait in the outbox and are sent when it is turned on.
+
 ## API
 
 | Method | Path | Notes |
@@ -134,6 +140,7 @@ Health is at `/actuator/health`, and the metric `ledger.dead_letters.pending` te
 
 ```
 ledger-service/      Spring Boot service (its own Maven project)
+contracts/           examples of the published messages
 frontend/            React app
 docker-compose.yml   PostgreSQL and Kafka
 ```
